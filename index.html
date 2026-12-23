@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fafaf6">
+<title>Max Verstappen — Formula 1 Driver · Fan Edition</title>
+<meta name="description" content="An independent Max Verstappen fan site. Explore race weekends, helmet designs, the 2027 F1 calendar and life beyond the paddock.">
+<link rel="icon" href="assets/mv.svg">
+<link rel="preload" href="assets/max.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/front.webp" as="image">
+<link rel="stylesheet" href="motion.css">
+<script defer src="assets/lenis.min.js"></script>
+<script defer src="flow.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="season.js"></script>
+<script defer src="main.js"></script>
+<script defer src="site-upgrade.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="bag" viewBox="0 0 24 24"><path d="M6 8h12q1 0 1.3 1.6l1.4 9q.2 2.2-2 2.2H5.3q-2.2 0-2-2.2l1.4-9Q5 8 6 8ZM8.5 5.8a3.5 3.5 0 0 1 7 0M9.5 10.8q2.5 3 5 0"/></symbol>
+ <symbol id="sign" viewBox="0 0 232 118">
+  <g fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M8 95C22 76 62 24 77 16C80 15 52 64 44 84C41 91 98 28 104 27C108 26 66 96 81 85Q89 79 112 54C117 50 99 76 103 76Q107 76 124 54L115 70Q118 74 135 54L148 35Q132 69 132 95Q153 54 201 7"/>
+   <path d="M168 59C235 4 115 33 35 70C-15 94 14 84 97 68L226 44Q164 61 44 110"/>
+  </g>
+ </symbol>
+ <symbol id="champ" viewBox="0 0 110 62">
+ <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+ <path d="M35 36C26 1 69-6 76 23Q79 36 74 51Q54 57 36 51ZM34 26Q55 22 76 26L72 38Q54 34 37 38ZM36 41Q55 37 75 41M37 45L44 44L48 48H62L66 44L74 45M35 23Q55 19 75 23M39 13Q54 10 70 13M45 7Q54 6 65 7M54 5L55 21M50 5Q44 11 44 22M59 5Q65 10 65 22M37 28Q55 25 73 28L70 35Q55 32 40 35Z"/>
+ <g id="leaf"><path d="M38 58Q-5 42 18 10"/><path fill="currentColor" stroke="none" d="M16 16Q15 7 23 4Q21 12 16 16M13 21Q9 16 14 9L13 21L21 13Q20 21 13 21M11 28Q5 23 8 16L11 28L18 20Q18 27 11 28M11 35Q4 32 4 23L11 35L15 25Q18 32 11 35M14 42Q5 41 3 32L14 42L16 32Q21 37 14 42M19 48Q9 50 6 41L19 48L19 37Q26 43 19 48M26 53Q18 58 11 50L26 53L23 43Q31 45 26 53M35 57Q29 63 20 58L35 57L29 48Q37 49 35 57"/></g>
+ <use href="#leaf" transform="translate(110 0) scale(-1 1)"/>
+ </g></symbol>
+</svg>
+<header>
+ <a href="#home" aria-label="Max Verstappen home" class="wordmark"><svg viewBox="0 0 166 74" fill="currentColor"><text x="-1" y="46" textLength="166" lengthAdjust="spacingAndGlyphs" font-family="Display,serif" font-size="58" letter-spacing="-4">MAX</text><text x="0" y="72" textLength="165" lengthAdjust="spacingAndGlyphs" font-family="Inter,Arial" font-weight="900" font-size="29" letter-spacing="-1.5">VERSTAPPEN</text></svg></a>
+ <a class="logo" href="#home" aria-label="Back to top"><img src="assets/mv.svg" alt=""></a>
+ <div class="controls"><a class="btn store" href="https://store.verstappen.com/en/" target="_blank" rel="noopener"><svg class="icon"><use href="#bag"/></svg>Store</a>
+ <button id="menuBtn" aria-expanded="false" aria-controls="overlay" aria-label="Open navigation menu"><i></i><i></i></button></div>
+</header>
+<div id="overlay" hidden role="dialog" aria-modal="true" aria-label="Site navigation">
+ <div class="menuPics"><img src="assets/cockpit.webp" alt=""><img src="assets/profile.webp" alt=""><img src="assets/lion.webp" alt=""><img src="assets/overhead.webp" alt=""></div>
+ <div class="menuLinks">
+ <nav><a href="#home">Home</a><a href="#on-track">On track</a><a href="#off-track">Off track</a><a href="#calendar">Calendar</a></nav>
+ <svg class="emblem"><use href="#champ"/></svg><small>Red Bull Racing since 2016</small>
+ <div class="socials"></div>
+ </div>
+</div>
+<main>
+ <div id="home">
+ <div class="stage">
+  <div class="bands" aria-hidden="true">
+   <div class="band">World Champion · World Champion · World Champion · World Champion · World Champion</div>
+   <div class="band">Max Verstappen · Max Verstappen · Max Verstappen · Max Verstappen · Max Verstappen</div>
+  </div>
+  <section id="cover" class="paper">
+  <h1 class="sr">Max Verstappen</h1>
+  <canvas id="wake" aria-hidden="true"></canvas>
+  <img class="portrait" src="assets/max.webp" alt="Max Verstappen wearing his Red Bull Racing suit" fetchpriority="high">
+  <div class="visor" aria-hidden="true">
+    <svg viewBox="0 0 640 640" class="draft">
+     <path id="cutline" d="M271 47 Q274 14 294 44 Q325 35 356 45 Q374 16 382 51 C445 65 487 112 515 192 Q521 181 527 205 L533 241 Q529 260 531 286 L544 287 L544 308 L530 308 C527 350 509 435 489 479 Q481 515 436 564 Q374 611 317 612 Q259 611 195 563 Q148 520 140 480 Q110 385 105 299 L91 298 L91 276 L106 276 L106 233 Q100 229 109 205 L118 181 L123 183 Q171 70 271 47Z"/>
+     <path d="M106 262 C115 187 526 187 529 261 M106 232 C128 156 511 162 529 229 M108 285 C106 448 522 457 529 294 M105 305 C110 443 513 446 529 313 M226 210 L234 79 Q323 66 420 87 L427 214 M165 476 L261 409 M470 482 L377 411 M147 479 C217 630 417 661 487 482"/>
+     <path d="M127 211Q169 96 235 87 M405 78 Q487 116 512 213 M113 306 C134 439 505 429 522 306 M155 475 Q317 691 484 475 M130 178Q200 37 301 52 M105 274Q316 224 530 277"/>
+    </svg>
+    <canvas id="paint" width="1440" height="1440"></canvas>
+  </div>
+  <div class="ink" aria-hidden="true"></div>
+  <button id="brush" aria-pressed="false"><svg class="emblem"><use href="#champ"/></svg><span>Helmet mode</span></button>
+  <a href="#calendar" class="badge" aria-label="Open race calendar">
+   <svg class="outline" viewBox="0 0 110 222" preserveAspectRatio="none"><path d="M6 221Q1 221 1 216V24Q1 18 7 18H46C59 18 62 1 74 1H103Q109 1 109 7V216Q109 221 103 221Z"/></svg>
+   <span id="nextLabel">Next race</span><svg id="route" viewBox="0 0 144 84"></svg><b id="gp"></b>
+   <div></div><svg class="emblem"><use href="#champ"/></svg><span>Red Bull Racing<br>since 2016</span>
+  </a>
+  <a class="scroll" aria-label="Scroll to Max's story" href="#story"><svg viewBox="0 0 30 20"><path d="M2 4L15 16L28 4"/></svg></a>
+ </section>
+  <div class="stamp" aria-hidden="true"><img src="assets/mv.svg" alt=""><small>Max Verstappen</small></div>
+  <svg class="bigsign" viewBox="0 0 232 118" aria-hidden="true"></svg>
+ </div>
+ </div>
+ <section id="story" class="dark">
+  <div class="champions" aria-hidden="true"><span>2021</span><span>2022</span><span>2023</span><span>2024</span></div>
+  <div class="copy">
+   <svg class="wreath" aria-hidden="true"><use href="#champ"/></svg>
+   <small>Hasselt · 30 September 1997</small>
+   <h2><span>Four times</span> <span><em>World</em></span> <span>Champion</span></h2>
+   <p>Max Verstappen was 17 when he started his first Grand Prix. At 18 he won for Red Bull in Barcelona. In 2021 he became the first Dutch Formula 1 world champion.</p>
+   <a class="btn" href="https://www.formula1.com/en/video/2026-abu-dhabi-grand-prix-gp-signs-off-after-fairytale-in-last-race-with-verstappen.1883842095823175772" target="_blank" rel="noopener"><span class="play">▶</span> Team radio · Abu Dhabi</a>
+  </div>
+ </section>
+ <section class="journal" aria-label="Race weekend photo journal">
+  <div class="window"><div class="strip">
+   <figure><img src="assets/cockpit.webp" alt="Max in the cockpit"><figcaption>In the cockpit</figcaption></figure>
+   <figure><img src="assets/overhead.webp" alt="The Red Bull seen from above"><figcaption>Yas Marina · 2026</figcaption></figure>
+   <div class="stat"><small>2023 season</small><strong>19</strong><em>wins in<br>23 races.</em></div>
+   <figure><img src="assets/fans.webp" alt="Orange Army in the stands"><figcaption>The Orange Army</figcaption></figure>
+   <figure><img src="assets/lion.webp" alt="Max's red lion helmet"><figcaption>Ready for the grid</figcaption></figure>
+   <figure><img src="assets/victory.webp" alt="Max and Red Bull celebrating the race win"><figcaption>Abu Dhabi GP · 2026</figcaption></figure>
+   <div class="stat last"><small>Endurance racing</small><em>After<br>dark.</em><img src="assets/gt.webp" alt="Verstappen Racing GT car"></div>
+  </div><div class="progress"><i></i></div></div>
+ </section>
+ <section class="split paper" id="explore">
+  <a href="#on-track"><img src="assets/dutch.webp" alt="" loading="lazy"><h2><em>On</em><br>Track</h2><p>Race weekends, results and photos from the garage.</p><span class="btn">On track</span></a>
+  <a href="#off-track"><img src="assets/orange.webp" alt="" loading="lazy"><h2><em>Off</em><br>Track</h2><p>Sim racing, special projects and the Orange Army.</p><span class="btn">Off track</span></a>
+ </section>
+ <div class="road"><div class="roadview"><img src="assets/track.webp" alt="A GT car on the Nürburgring"><img class="mvstamp" src="assets/mv.svg" alt=""></div></div>
+ <section id="helmets" aria-labelledby="hel-title">
+  <small>Max Verstappen · Helmet archive</small>
+  <h2 id="hel-title">Helmet <em>Hall of Fame</em></h2>
+  <div class="collection" aria-label="Choose a helmet"></div>
+  <div class="carousel" id="showcase">
+   <button id="prev" aria-label="Previous helmet">‹</button>
+   <div class="helmetPhoto"><img src="assets/dutch.webp" id="helmet" draggable="false" alt="Dutch GP helmet"></div>
+   <button id="next" aria-label="Next helmet">›</button>
+  </div>
+  <div aria-live="polite"><h3 id="hName"></h3><p id="hInfo"></p></div>
+  <div class="dots"></div>
+ </section>
+ <section id="shop" class="dark">
+  <img loading="lazy" src="assets/store.webp" alt="Max wearing the orange lion driver cap">
+  <div><small>Verstappen Store</small><h2><em>Orange</em><br>Army</h2><a class="btn" href="https://store.verstappen.com/en/" target="_blank" rel="noopener"><svg class="icon"><use href="#bag"/></svg>Visit store</a></div>
+ </section>
+ <section class="partners paper" id="partners">
+  <small>Racing partners</small>
+  <div><a href="https://www.redbullracing.com/" target="_blank" rel="noopener">Red Bull Racing</a><a href="https://racing.verstappen.com/" target="_blank" rel="noopener"><img src="assets/mv.svg" alt="Verstappen Racing"></a><a href="https://racing.verstappen.com/team-redline/" target="_blank" rel="noopener">Team Redline</a></div>
+ </section>
+ <section class="paddock" aria-label="Social media">
+  <div class="fan">
+   <svg class="wreath" aria-hidden="true"><use href="#champ"/></svg>
+   <h2>Off the <em>grid</em></h2>
+   <div class="deck" aria-hidden="true">
+    <img alt="" loading="lazy" src="assets/lion.webp">
+    <img alt="" loading="lazy" src="assets/delft.webp">
+    <img alt="" loading="lazy" src="assets/victory.webp">
+    <img alt="" loading="lazy" src="assets/studio.webp">
+    <img alt="" loading="lazy" src="assets/overhead.webp">
+    <img alt="" loading="lazy" src="assets/conversation.webp">
+    <img alt="" loading="lazy" src="assets/garage.webp">
+   </div>
+   <div class="socials"></div>
+  </div>
+ </section>
+</main>
+<footer class="dark">
+ <nav><a href="#home">Home</a><a href="#on-track">On track</a><a href="#off-track">Off track</a><a href="#calendar">Calendar</a><a href="#helmets">Helmets</a><a href="#shop">Store</a></nav>
+ <div class="endmark"><em>Max</em> Verstappen<svg viewBox="0 0 232 118"><use href="#sign"/></svg></div>
+ <div class="footline"><small>Independent fan site · Unofficial</small><div class="socials"></div><a href="#credits">Credits</a></div>
+</footer>
+<dialog data-lenis-prevent id="panel" aria-labelledby="detailTitle"><div class="bar"><button id="close" aria-label="Close">×</button></div><div id="detail"></div></dialog>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e93b7fbd99ace5',t:'MTc5ODA0ODQ3Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e93b7fbd99ace5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
