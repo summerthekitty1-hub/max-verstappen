@@ -328,7 +328,7 @@
   .v2 .split a:hover .scrawl path+path{transition-delay:.28s}
   .v2 .split a:hover em{color:inherit}
   .v2 .split img,.v2 .split a+a img{mix-blend-mode:normal;filter:none;width:34%;top:50%}
-  .v2 .split a:first-child img{left:-14%}.v2 .split a+a img{right:-17%}
+  .v2 .split a:first-of-type img{left:-14%}.v2 .split a+a img{right:-17%}
   /* Helmet wall */
   .v2 #helmets{background:#0e1013;color:var(--paper);padding:7vw var(--gap) 9vw;text-align:left;position:relative;z-index:2;overflow:visible}
   .v2 header .wordmark,.v2 header .logo{transition:opacity .25s,color .2s,filter .2s}
@@ -420,7 +420,7 @@
    .v2 #shop>div.pitch{position:static;translate:none;width:auto;order:-1}.v2 #shop h2{font-size:19vw}
    .v2 #shop .piece{position:static;translate:none;width:100%;height:92vw}.v2 #shop .crowd,.v2 #shop .lid{display:none}.v2 #shop .cap{height:60vw}
    .v2 .partners{padding:90px 0 70px}.v2 .partners .big{width:100vw}.v2 .partners .marquee{flex-direction:row;margin-top:70px!important}.v2 .marquee a{margin-right:44px}.v2 .marquee img{width:60px}
-   .v2 .split a:first-child img{width:62%;left:-26%}.v2 .split a+a img{width:62%;right:-30%}.v2 .fan h2{font-size:14vw}.v2 .deck{width:34vw}
+   .v2 .split a:first-of-type img{width:62%;left:-26%}.v2 .split a+a img{width:62%;right:-30%}.v2 .fan h2{font-size:14vw}.v2 .deck{width:34vw}
    .v2 footer .panel{height:max(720px,92svh)}.v2 footer .line{font-size:13vw;top:9%}.v2 footer .line .v2sign{width:46vw}
    .v2 footer .col{margin:0 0 0 7vw;align-self:start;margin-top:270px}.v2 footer .col+.col{margin:270px 7vw 0 0}.v2 footer .driver{height:45%}
   }
