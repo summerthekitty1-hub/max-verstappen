@@ -328,10 +328,8 @@
   const row = make('<div class="headrow"></div>')
   wall.prepend(row)
   row.append(heading, make('<p>From Dutch lions to Delft pottery. The designs Max has worn while winning titles, and the one-offs made for special weekends.</p>'))
-  const extra = [['front', 'Season, front · 2026', 'The view every rival gets in the mirrors: the lion on the crown, the flag down the sides.']]
-  extra.forEach(([src, title]) => $('.collection').append(make(`<button class="sample" aria-label="View ${title}"><img loading="lazy" alt="" src="assets/${src}.webp"><span>${title}</span></button>`)))
   $('.collection').append(make('<button class="sample" aria-label="View Delft exhibition 2026"><img loading="lazy" alt="" src="assets/delft.webp"><span>On display · 2026</span></button>'))
-  const about = typeof helmets !== 'undefined' ? helmets.map(h => h[2]).concat(extra[0][2], 'The Delft blue helmet next to the pottery that inspired it.') : []
+  const about = typeof helmets !== 'undefined' ? helmets.map(h => h[2]).concat('The Delft blue helmet next to the pottery that inspired it.') : []
   $$('.sample').forEach((card, i) => {
     const label = card.querySelector('span'), [name, year] = label.textContent.split(' · '), box = make('<div class="pic2"></div>')
     const picture = card.querySelector('img'), file = (picture.dataset.full || picture.src).split('/').pop()
@@ -341,6 +339,17 @@
     box.append(picture)
     label.className = 'tag'; label.innerHTML = `${name}<i>${year}</i>`
     card.prepend(make('<svg class="frame" aria-hidden="true"><path/></svg>'), box, make(`<div class="about">${about[i] || ''}</div>`))
+    // Hovering a helmet opens a photo of Max wearing it, starting from where the pointer came in
+    if (file !== 'delft.webp') {
+      const worn = make(`<div class="worn"><img alt="" decoding="async" loading="lazy" src="assets/worn-${file}"></div>`), shot = worn.firstElementChild
+      shot.onload = () => card.classList.add('has-worn')
+      shot.onerror = () => worn.remove()
+      box.after(worn)
+      card.addEventListener('pointerenter', e => {
+        const b = card.getBoundingClientRect()
+        worn.style.setProperty('--x', e.clientX - b.left + 'px'); worn.style.setProperty('--y', e.clientY - b.top + 'px')
+      })
+    }
   })
   $('.collection').addEventListener('click', e => {
     const card = e.target.closest('.sample')
@@ -386,7 +395,10 @@
   function shapes() {
     for (const card of $$('.sample')) {
       const w = card.clientWidth, h = card.clientHeight - 8, r = 7, s = 26, x = w * (w < 260 ? .2 : w < 400 ? .42 : .52)
-      card.querySelector('.frame path').setAttribute('d', `M${r} 0H${w - r}Q${w} 0 ${w} ${r}V${h - s - r}Q${w} ${h - s} ${w - r} ${h - s}H${x + 22}Q${x + 13} ${h - s} ${x + 8} ${h - s + 6}L${x - 6} ${h - 6}Q${x - 11} ${h} ${x - 20} ${h}H${r}Q0 ${h} 0 ${h - r}V${r}Q0 0 ${r} 0Z`)
+      const d = `M${r} 0H${w - r}Q${w} 0 ${w} ${r}V${h - s - r}Q${w} ${h - s} ${w - r} ${h - s}H${x + 22}Q${x + 13} ${h - s} ${x + 8} ${h - s + 6}L${x - 6} ${h - 6}Q${x - 11} ${h} ${x - 20} ${h}H${r}Q0 ${h} 0 ${h - r}V${r}Q0 0 ${r} 0Z`
+      card.querySelector('.frame path').setAttribute('d', d)
+      const worn = card.querySelector('.worn')
+      if (worn) worn.style.clipPath = `path('${d}')`
     }
     Shell.shape(panel)
   }
