@@ -328,8 +328,7 @@
   const row = make('<div class="headrow"></div>')
   wall.prepend(row)
   row.append(heading, make('<p>From Dutch lions to Delft pottery. The designs Max has worn while winning titles, and the one-offs made for special weekends.</p>'))
-  $('.collection').append(make('<button class="sample" aria-label="View Delft exhibition 2026"><img loading="lazy" alt="" src="assets/delft.webp"><span>On display · 2026</span></button>'))
-  const about = typeof helmets !== 'undefined' ? helmets.map(h => h[2]).concat('The Delft blue helmet next to the pottery that inspired it.') : []
+  const about = typeof helmets !== 'undefined' ? helmets.map(h => h[2]) : []
   $$('.sample').forEach((card, i) => {
     const label = card.querySelector('span'), [name, year] = label.textContent.split(' · '), box = make('<div class="pic2"></div>')
     const picture = card.querySelector('img'), file = (picture.dataset.full || picture.src).split('/').pop().replace('wall-', '')
