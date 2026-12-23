@@ -332,10 +332,9 @@
   const about = typeof helmets !== 'undefined' ? helmets.map(h => h[2]).concat('The Delft blue helmet next to the pottery that inspired it.') : []
   $$('.sample').forEach((card, i) => {
     const label = card.querySelector('span'), [name, year] = label.textContent.split(' · '), box = make('<div class="pic2"></div>')
-    const picture = card.querySelector('img'), file = (picture.dataset.full || picture.src).split('/').pop()
+    const picture = card.querySelector('img'), file = (picture.dataset.full || picture.src).split('/').pop().replace('wall-', '')
     delete picture.dataset.full
     if (file === 'delft.webp') card.classList.add('shot')
-    else picture.src = 'assets/cut-' + file
     box.append(picture)
     label.className = 'tag'; label.innerHTML = `${name}<i>${year}</i>`
     card.prepend(make('<svg class="frame" aria-hidden="true"><path/></svg>'), box, make(`<div class="about">${about[i] || ''}</div>`))

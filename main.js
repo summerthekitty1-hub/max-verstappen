@@ -55,7 +55,7 @@ function articles(key){
 }
 const credits=`<div class="credits">
 <p>This independent fan project is unaffiliated with Max Verstappen, his team and Formula 1. The design is inspired by ${ext('https://landonorris.com/','Lando Norris’s website by OFF+BRAND')}.</p>
-<p>Portrait, calendar and race photography from ${ext(official+'/en/drivers/max-verstappen','Formula 1')}, ${ext('https://www.redbullracing.com/','Red Bull Racing')} and ${ext('https://www.verstappen.com/','Verstappen.com')}. Opening portrait found through ${ext('https://wallpapercg.com/max-verstappen-wallpapers','WallpaperCG')}. Side profiles on the On and Off Track section: Las Vegas 2024 by Red Bull Content Pool / Getty Images, found through ${ext('https://www.f1maximaal.nl/','F1Maximaal')}, and Suzuka 2022, found through ${ext('https://f1i.com/news/456814-max-verstappens-coronation-day-at-suzuka-in-pictures.html','F1i')}. Helmet and apparel imagery from Fanatics, Red Bull Shop, F1-Gate and the respective product photographers. The 2026 helmet view uses product photography from Fanatics. Photos of Max wearing the helmets: Dutch GP 2026 by David Klopman, Miami 2023 by Peter van Egmond, 2024, 2025 and 2026 by Red Bull Content Pool, all from ${ext('https://news.verstappen.com/en/gallery','Verstappen.com')}, and Las Vegas 2023 from ${ext('https://www.formula1.com/','Formula 1')}. Smooth scrolling uses ${ext('assets/lenis.txt','Lenis')}. All marks and imagery belong to their owners.</p>
+<p>Portrait, calendar and race photography from ${ext(official+'/en/drivers/max-verstappen','Formula 1')}, ${ext('https://www.redbullracing.com/','Red Bull Racing')} and ${ext('https://www.verstappen.com/','Verstappen.com')}. Opening portrait found through ${ext('https://wallpapercg.com/max-verstappen-wallpapers','WallpaperCG')}. Side profiles on the On and Off Track section: Las Vegas 2024 by Red Bull Content Pool / Getty Images, found through ${ext('https://www.f1maximaal.nl/','F1Maximaal')}, and Suzuka 2022, found through ${ext('https://f1i.com/news/456814-max-verstappens-coronation-day-at-suzuka-in-pictures.html','F1i')}. Helmet and apparel imagery from Fanatics, Red Bull Shop, F1-Gate and the respective product photographers. The 2026 helmet view uses product photography from Fanatics. The Hall of Fame helmets are product photos from ${ext('https://www.redbullshop.com/','Red Bull Shop')}. Photos of Max wearing the helmets: Dutch GP 2026 and Japan 2025 by David Klopman, Las Vegas 2026 by Ruben Starman, Orange Lion 2026 by Activepictures.cz, Miami 2023 by Peter van Egmond, the others by Red Bull Content Pool, all from ${ext('https://news.verstappen.com/en/gallery','Verstappen.com')}, and Las Vegas 2023 from ${ext('https://www.formula1.com/','Formula 1')}. Smooth scrolling uses ${ext('assets/lenis.txt','Lenis')}. All marks and imagery belong to their owners.</p>
 <p>Circuit outlines adapted from ${ext('https://github.com/bacinger/f1-circuits','F1 Circuits by Tomislav Bacinger')}. Typefaces are ${ext('assets/monasans.txt','Mona Sans')} and ${ext('assets/bodonimoda.txt','Bodoni Moda')}. ${ext('assets/circuits.txt','Circuit license')}.</p></div>`
 const sections={
  'on-track':['On','track','Red Bull Racing · Since 2016',()=>articles('on-track')],
@@ -92,13 +92,18 @@ addEventListener('hashchange',route)
 route()
 const helmets=[
  ['dutch','Dutch GP · 2026','Delft blue details wrap around the white shell for Max’s home race at Zandvoort.'],
- ['white','Season · 2025','The red, white and blue of the Dutch flag frame the lion on the crown.'],
+ ['vegas26','Las Vegas · 2026','Deep blue under a coat of glitter, with the lion drawn in silver.'],
  ['race26','Season · 2026','A white shell and a dark visor frame the racing stripes and the Dutch lion.'],
+ ['miami26','Miami · 2026','Pink and purple from chin to crown for the weekend in Florida.'],
  ['gold','World champion · 2024','Gold trim and four stars celebrate four consecutive drivers’ titles.'],
+ ['orange26','Orange Lion · 2026','A thank-you to the Orange Army, worn in Austria, Belgium and Hungary.'],
+ ['austin26','Austin · 2026','The lion puts on a cowboy hat for the race in Texas.'],
+ ['japan25','Japan · 2025','White with fine red lines, and Japanese flowers around the back.'],
+ ['white','Season · 2025','The red, white and blue of the Dutch flag frame the lion on the crown.'],
  ['vegas','Las Vegas · 2023','A mirrored visor and yellow accents pick up the lights of the Las Vegas Strip.'],
  ['miami','Miami · 2023','Turquoise and pink surround the lion in a design made for Miami.']
 ]
-$('.collection').innerHTML=helmets.map(([src,title],i)=>`<button class="sample" aria-label="View ${title}"><img loading="lazy" alt="" src="assets/${src}.webp"><span>${title}</span></button>`).join('')
+$('.collection').innerHTML=helmets.map(([src,title],i)=>`<button class="sample" aria-label="View ${title}"><img loading="lazy" alt="" src="assets/wall-${src}.webp"><span>${title}</span></button>`).join('')
 let index=0
 $('.dots').innerHTML=helmets.map((h,i)=>`<button aria-label="Show ${h[1]}" data-index="${i}"></button>`).join('')
 function showHelmet(n){
@@ -106,7 +111,7 @@ function showHelmet(n){
  const [src,title,desc]=helmets[index]
  $$('.sample').forEach((el,i)=>el.setAttribute("aria-pressed",i===index))
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches && $('#helmet').complete) $('#helmet').animate([{opacity:0,transform:'scale(.82) rotate(-7deg)'},{opacity:1,transform:'scale(1) rotate(0deg)'}],{duration:490,easing:'cubic-bezier(.17,.73,.22,1)'})
- $('#helmet').src='assets/'+src+'.webp'
+ $('#helmet').src='assets/wall-'+src+'.webp'
  $('#helmet').alt=title+' helmet'
  $('#hName').textContent=title
  $('#hInfo').textContent=desc

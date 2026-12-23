@@ -72,7 +72,7 @@ html:has(.v2){overflow-x:clip}
 .v2 .sample .frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-2;fill:transparent;stroke:rgba(255,255,255,.34);stroke-width:1;transition:fill .35s}
 .v2 .sample:hover .frame,.v2 .sample[aria-pressed=true] .frame{fill:#1a1e24;stroke:var(--hot)}
 .v2 .sample .pic2{display:grid;place-items:center;aspect-ratio:.96;overflow:hidden}
-.v2 .sample .pic2 img{width:74%;height:auto;margin:4% 0 0;aspect-ratio:1;mix-blend-mode:normal;filter:none;clip-path:none;scale:none;object-fit:contain}
+.v2 .sample .pic2 img{width:76%;height:auto;margin:4% 0 0;aspect-ratio:1;mix-blend-mode:normal;filter:none;clip-path:none;scale:none;object-fit:contain}
 .v2 .sample:hover .pic2 img,.v2 .sample:focus-visible .pic2 img{transform:scale(1.08) rotate(-5deg)}
 .v2 .sample.shot .pic2{margin:1px;border-radius:6px;clip-path:polygon(0 0,100% 0,100% calc(100% - 1px),0 calc(100% - 1px))}.v2 .sample.shot .pic2 img{width:100%;height:100%;margin:0;object-fit:cover;object-position:45% 50%}
 .v2 .sample .tag{position:absolute;right:2px;bottom:4px;font:800 clamp(12px,1vw,18px)/1 Mona,Arial;text-transform:none;letter-spacing:-.02em}
