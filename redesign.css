@@ -151,3 +151,7 @@ html:has(.v2){overflow-x:clip}
 .v2load.quick path{animation-duration:.4s;animation-delay:0s!important}
 .v2load.wipe{animation:v2in .42s cubic-bezier(.7,0,.2,1) both}
 @keyframes v2in{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+/* Keep moving things on their own layers so the graphics card can slide them around */
+.portrait,.v2 .marquee,.fullshot img,.sub .float,.v2 footer .driver{will-change:transform}
+.v2 .bigsign{filter:none}
+.v2 #wire,.v2 #paint,.v2 #wake,.v2 .terrain{contain:strict}

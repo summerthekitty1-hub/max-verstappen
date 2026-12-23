@@ -94,7 +94,8 @@
 .cmeta b{display:block;font:800 clamp(30px,3.6vw,74px)/.95 Mona;font-stretch:76%;text-transform:uppercase;color:var(--hot);letter-spacing:-.03em;margin:8px 0}
 .cmeta.right{left:auto;right:3vw;text-align:right}
 .ctrack{position:absolute;inset:14% 12% 6% 12%;perspective:1100px;display:grid;place-items:center}
-.ctrack svg{width:100%;height:100%;overflow:visible;transform:rotateX(calc(52deg + var(--ty,0)*8deg)) rotateZ(calc(-9deg + var(--tx,0)*14deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);fill:none;stroke-linejoin:round;stroke-linecap:round}
+.ctrack svg{grid-area:1/1;will-change:transform;width:100%;height:100%;overflow:visible;transform:rotateX(calc(52deg + var(--ty,0)*8deg)) rotateZ(calc(-9deg + var(--tx,0)*14deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);fill:none;stroke-linejoin:round;stroke-linecap:round}
+/* This layer never repaints, so the blur is only worked out once per circuit */
 .ctrack .glow{stroke:var(--hot);stroke-width:4.4;filter:drop-shadow(0 0 3px var(--hot)) drop-shadow(0 0 9px rgba(255,99,30,.65))}
 .ctrack .edge{stroke:#0e1013;stroke-width:2.9}
 .ctrack .deep{stroke:rgba(255,99,30,.2);stroke-width:4.4;translate:0 4px}.ctrack .two{stroke:rgba(255,99,30,.1);translate:0 8px}

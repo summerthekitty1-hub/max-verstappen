@@ -1,5 +1,5 @@
-/* Site upgrade: helmet scan (part 1), clearer photos (part 2), section redesign (part 3).
-   Load it after main.js:  <script src="site-upgrade.js" defer></script> */
+/* Home page extras: helmet scan (part 1) and the redesigned sections (part 2).
+   Loaded after main.js. */
 
 /* ---- Part 1. Helmet wireframe. Replaces the old .draft outline. */
 (function () {
@@ -214,7 +214,7 @@
   const TRAIL = PACE * FADE, PERIOD = Math.max(PACE * EVERY, 660)
   let size = 0, frame = 0, seen = true
   function build() {
-    const next = Math.min(2160, Math.max(700, Math.round(visor.clientWidth * Math.min(2, devicePixelRatio))))
+    const next = Math.min(1800, Math.max(700, Math.round(visor.clientWidth * Math.min(1.5, devicePixelRatio))))
     if (next === size) return
     size = canvas.width = canvas.height = sheet.width = sheet.height = next
     const g = sheet.getContext('2d'), k = size / 640
@@ -254,7 +254,7 @@
     frame = 0
     if (!seen) return
     // Skip the work once scrolling has faded the helmet out
-    if (getComputedStyle(canvas).opacity > 0) paint(now)
+    if (scrollY < innerHeight * .3) paint(now)
     frame = requestAnimationFrame(tick)
   }
   build()
@@ -263,7 +263,7 @@
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !frame) frame = requestAnimationFrame(tick) }).observe(visor)
 })()
 
-/* ---- Part 3. Section redesign: statement, scattered journal, dark helmet wall,
+/* ---- Part 2. Section redesign: statement, scattered journal, dark helmet wall,
    layered store, partners, and the footer with the driver rising out of it. */
 ;(function () {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
@@ -416,128 +416,15 @@
   addEventListener('load', settle)
 })()
 
-/* ---- Part 2. Photos. Each one is resized to the exact size it is shown at and
-   gently sharpened, in the background. If anything fails the original stays. */
-;(function () {
-  const SHARPNESS = 0.75 // 0 = off, 1.2 = very crisp
-  if (!window.Worker || !window.OffscreenCanvas || !window.createImageBitmap) return
-
-  function job() {
-    self.onmessage = async ({ data: { id, url, width, height, amount } }) => {
-      try {
-        const reply = await fetch(url)
-        if (!reply.ok) throw 0
-        const file = await reply.blob()
-        const full = await createImageBitmap(file)
-        const k = Math.min(1, Math.max(width / full.width, height / full.height))
-        const w = Math.round(full.width * k), h = Math.round(full.height * k)
-        // Halve in steps first, so that a large reduction stays clean
-        let from = full, cw = full.width, ch = full.height
-        while (cw > w * 2) {
-          cw = Math.round(cw / 2); ch = Math.round(ch / 2)
-          const step = new OffscreenCanvas(cw, ch), s = step.getContext('2d')
-          s.imageSmoothingQuality = 'high'; s.drawImage(from, 0, 0, cw, ch); from = step
-        }
-        const out = new OffscreenCanvas(w, h), g = out.getContext('2d', { willReadFrequently: true })
-        g.imageSmoothingQuality = 'high'
-        g.drawImage(from, 0, 0, w, h)
-        const image = g.getImageData(0, 0, w, h), px = image.data, n = w * h
-        // Sharpen brightness only: colours stay true and noise is left alone
-        const light = new Float32Array(n), soft = new Float32Array(n), tmp = new Float32Array(n)
-        for (let i = 0; i < n; i++) light[i] = .299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2]
-        const K = [.383, .242, .061, .006]
-        for (let y = 0; y < h; y++) for (let x = 0, r = y * w; x < w; x++) {
-          let t = K[0] * light[r + x]
-          for (let d = 1; d < 4; d++) t += K[d] * (light[r + Math.max(0, x - d)] + light[r + Math.min(w - 1, x + d)])
-          tmp[r + x] = t
-        }
-        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-          let t = K[0] * tmp[y * w + x]
-          for (let d = 1; d < 4; d++) t += K[d] * (tmp[Math.max(0, y - d) * w + x] + tmp[Math.min(h - 1, y + d) * w + x])
-          soft[y * w + x] = t
-        }
-        for (let i = 0; i < n; i++) {
-          const a = px[i * 4 + 3]
-          if (a < 250) continue // leave cut-out edges untouched
-          const x = i % w
-          if (x > 2 && x < w - 3 && (px[(i - 3) * 4 + 3] < 250 || px[(i + 3) * 4 + 3] < 250)) continue
-          if (i >= 3 * w && i < n - 3 * w && (px[(i - 3 * w) * 4 + 3] < 250 || px[(i + 3 * w) * 4 + 3] < 250)) continue
-          let d = light[i] - soft[i]
-          d = Math.sign(d) * Math.max(0, Math.abs(d) - .8) * amount * 1.6
-          d = Math.max(-26, Math.min(22, d)) // no bright halos
-          px[i * 4] += d; px[i * 4 + 1] += d; px[i * 4 + 2] += d
-        }
-        g.putImageData(image, 0, 0)
-        self.postMessage({ id, w, h, blob: await out.convertToBlob({ type: 'image/webp', quality: .94 }) })
-      } catch (e) { self.postMessage({ id }) }
-    }
+/* ---- Decode the photos further down while nothing else is happening, so that
+   scrolling to one never has to wait for it. */
+addEventListener('load', () => setTimeout(async () => {
+  for (const img of document.querySelectorAll('main img')) {
+    img.loading = 'eager'
+    try { await img.decode() } catch (e) {}
+    await new Promise(r => setTimeout(r, 40))
   }
-  let worker
-  try { worker = new Worker(URL.createObjectURL(new Blob(['(' + job + ')()'], { type: 'text/javascript' }))) } catch (e) { return }
-
-  const done = new Map(), waiting = new Map(), made = new Set()
-  let next = 0
-  const photos = () => [...document.querySelectorAll('main img, #overlay img, footer img')]
-  const source = img => img.dataset.full || img.src
-  const usable = url => /\.(webp|jpe?g|png|avif)(\?|$)/i.test(url)
-  async function show(img, result) {
-    if (img.src === result.url) return
-    const original = source(img), ready = new Image()
-    ready.src = result.url
-    try { await ready.decode() } catch (e) { return }
-    if (source(img) !== original) return // the carousel moved on meanwhile
-    img.decoding = 'sync' // swap without a blank frame
-    img.dataset.full = original
-    img.src = result.url
-  }
-  function plan() {
-    const need = new Map(), dpr = Math.min(2, devicePixelRatio || 1)
-    for (const img of photos()) {
-      const url = source(img)
-      if (!usable(url)) continue
-      const w = img.offsetWidth, h = img.offsetHeight
-      if (!w || !h) continue
-      const extra = img.closest('.sample') ? 1.4 : 1.12 // room for the zoom effects
-      const old = need.get(url) || { width: 0, height: 0 }
-      need.set(url, { width: Math.max(old.width, w * dpr * extra), height: Math.max(old.height, h * dpr * extra) })
-    }
-    for (const [url, size] of need) {
-      const had = done.get(url)
-      if (had && had.width >= size.width * .95 && had.height >= size.height * .95) continue
-      done.set(url, { ...size, url: had && had.url })
-      const id = next++
-      waiting.set(id, url)
-      worker.postMessage({ id, url, ...size, amount: SHARPNESS })
-    }
-  }
-  worker.onmessage = ({ data }) => {
-    const url = waiting.get(data.id), entry = done.get(url)
-    waiting.delete(data.id)
-    if (!data.blob) return
-    entry.url = URL.createObjectURL(data.blob)
-    made.add(entry.url)
-    photos().forEach(img => { if (source(img) === url) show(img, entry) })
-  }
-  // The helmet carousel sets its own src, so follow it.
-  const big = document.querySelector('#helmet')
-  if (big) new MutationObserver(() => {
-    if (made.has(big.src)) return
-    delete big.dataset.full
-    const entry = done.get(big.src)
-    if (entry && entry.url) show(big, entry)
-  }).observe(big, { attributes: true, attributeFilter: ['src'] })
-
-  let timer
-  const later = ms => { clearTimeout(timer); timer = setTimeout(plan, ms) }
-  photos().forEach(img => {
-    if (!img.classList.contains('portrait')) img.decoding = 'async'
-    // Some photos have no size until they load further down the page
-    img.addEventListener('load', () => { if (!done.has(source(img))) later(200) })
-  })
-  if (document.readyState === 'complete') later(100)
-  else addEventListener('load', () => later(100))
-  addEventListener('resize', () => later(600))
-})()
+}, 1500))
 
 /* Links that used to open pop-ups now go to the full pages. */
 ;(function () {

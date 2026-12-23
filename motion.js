@@ -60,8 +60,8 @@ function startMotion(){
  }
  helmet.src='assets/front.webp'
  function fitBrush(w,h,side,eye){
-  const dpr=Math.min(1.5,devicePixelRatio)
-  const size=Math.min(2160,Math.max(1060,Math.ceil(side*devicePixelRatio/32)*32))
+  const dpr=.5 // the grey swoosh is soft and flat, so half size is plenty
+  const size=Math.min(1600,Math.ceil(side*Math.min(1.5,devicePixelRatio)/32)*32)
   if(size!==paint.width){
    paint.width=paint.height=cutout.width=cutout.height=size
    if(ready)renderShell()
@@ -109,7 +109,7 @@ function startMotion(){
   const dist=Math.hypot(dx,dy)
   head.x+=dx;head.y+=dy
   const life=625
-  if(active&&(dist>.001||!trace.length||now-trace.at(-1).time>32)){
+  if(active&&(!trace.length||now-trace.at(-1).time>=15)){
    trace.push({...head,time:now,speed:Math.min(1,dist*470/dt)})
   }
   if(reduced)trace=trace.slice(-1)
@@ -130,7 +130,7 @@ function startMotion(){
    const radius=m*grow*shrink*taper*(.151+.013*wave+.009*Math.sin(phase*1.75)+.045*sample.speed)
    const x=m*(sample.x+.058*age*Math.sin(phase+sample.y*7))
    const y=m*(sample.y+.056*age*Math.cos(phase+sample.x*6))
-   if(radius<.1)continue
+   if(radius<m*.016)continue // no stray crumbs at the end of the tail
    if(previous){
     // Join circles with their common tangents, even on a fast diagonal swipe.
     const vx=x-previous.x,vy=y-previous.y,L=Math.hypot(vx,vy)
@@ -164,10 +164,12 @@ function startMotion(){
   paper.fillStyle='rgba(48,46,37,.068)'
   paper.fill(path)
   paper.restore()
-  ctx.save()
-  ctx.clip(path)
+  // Paint the stroke, then keep the helmet only where the stroke is
+  ctx.globalCompositeOperation='source-over'
+  ctx.fill(path)
+  ctx.globalCompositeOperation='source-in'
   ctx.drawImage(cutout,0,0)
-  ctx.restore()
+  ctx.globalCompositeOperation='source-over'
   if(!reduced)schedule()
  }
  function resetPaint(){
@@ -274,7 +276,7 @@ function startMotion(){
    controls.forEach(a=>{a.style.pointerEvents=hide===1?'none':'';a.inert=hide===1})
    cover.style.transform=t?'scale('+scale+')':'none'
    cover.style.clipPath=t?'inset('+Math.max(0,(target-.39)*.285*t*100)+'% 0)':'none'
-   cover.style.filter=dim?'saturate('+(1-.94*dim)+')':'none'
+   portrait.style.filter=dim?'saturate('+(1-.94*dim).toFixed(3)+')':''
    bands.forEach((row,i)=>row.style.transform='translate3d(calc(-50% + '+((p-.92)*(i===1?-1:1)*57)+'vw),0,0)')
    const signed=ease(range(p,.38,.845))
    strokes.forEach((path,i)=>path.style.strokeDashoffset=(lengths[i]+1)*(1-(i?range(signed,.52,1):range(signed,0,.52))))

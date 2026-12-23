@@ -57,7 +57,7 @@
   // Circuit viewer
   const viewer = $('.cframe')
   if (viewer) {
-    const paths = viewer.querySelectorAll('.ctrack path'), box = viewer.querySelector('.ctrack svg')
+    const paths = viewer.querySelectorAll('.ctrack path'), box = viewer.querySelector('.ctrack')
     let shown = at
     const show = i => {
       shown = (i + races.length) % races.length
