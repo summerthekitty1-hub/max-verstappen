@@ -51,6 +51,8 @@ function startContours(reduced){
  function draw(now){
   frame=0
   if(!active.size)return
+  // The drift is slow, so about 120 draws a second looks the same as 240 and costs half
+  if(!reduced&&now-prev<7){schedule();return}
   const ease=1-Math.exp(-Math.min(60,now-prev)/140)
   prev=now
   x+=ease*(px-x);y+=ease*(py-y)
