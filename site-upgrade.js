@@ -339,7 +339,7 @@
     card.prepend(make('<svg class="frame" aria-hidden="true"><path/></svg>'), box, make(`<div class="about">${about[i] || ''}</div>`))
     // Hovering a helmet opens a photo of Max wearing it, starting from where the pointer came in
     if (file !== 'delft.webp') {
-      const worn = make(`<div class="worn"><img alt="" decoding="async" loading="lazy" src="assets/worn-${file}"></div>`), shot = worn.firstElementChild
+      const worn = make(`<div class="worn"><img alt="" decoding="async" loading="lazy" src="assets/worn-${file}?v=2"></div>`), shot = worn.firstElementChild
       shot.onload = () => card.classList.add('has-worn')
       shot.onerror = () => worn.remove()
       box.after(worn)
