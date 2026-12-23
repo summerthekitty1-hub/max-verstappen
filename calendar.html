@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendar — Max Verstappen · Fan Edition</title>
+<meta name="description" content="The 2027 Formula 1 calendar with a countdown to the next race and every circuit.">
+<link rel="icon" href="assets/mv.svg">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="motion.css?v=6">
+<link rel="stylesheet" href="redesign.css?v=6">
+<link rel="stylesheet" href="pages.css?v=6">
+<script defer src="assets/lenis.min.js"></script>
+<script defer src="flow.js?v=6"></script>
+<script defer src="season.js?v=6"></script>
+<script defer src="shell.js?v=6"></script>
+<script defer src="pages.js?v=6"></script>
+</head>
+<body class="v2 sub night2" data-label="Calendar">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="bag" viewBox="0 0 24 24"><path d="M6 8h12q1 0 1.3 1.6l1.4 9q.2 2.2-2 2.2H5.3q-2.2 0-2-2.2l1.4-9Q5 8 6 8ZM8.5 5.8a3.5 3.5 0 0 1 7 0M9.5 10.8q2.5 3 5 0"/></symbol>
+ <symbol id="sign" viewBox="0 0 232 118">
+  <g fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M8 95C22 76 62 24 77 16C80 15 52 64 44 84C41 91 98 28 104 27C108 26 66 96 81 85Q89 79 112 54C117 50 99 76 103 76Q107 76 124 54L115 70Q118 74 135 54L148 35Q132 69 132 95Q153 54 201 7"/>
+   <path d="M168 59C235 4 115 33 35 70C-15 94 14 84 97 68L226 44Q164 61 44 110"/>
+  </g>
+ </symbol>
+ <symbol id="champ" viewBox="0 0 110 62">
+ <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+ <path d="M35 36C26 1 69-6 76 23Q79 36 74 51Q54 57 36 51ZM34 26Q55 22 76 26L72 38Q54 34 37 38ZM36 41Q55 37 75 41M37 45L44 44L48 48H62L66 44L74 45M35 23Q55 19 75 23M39 13Q54 10 70 13M45 7Q54 6 65 7M54 5L55 21M50 5Q44 11 44 22M59 5Q65 10 65 22M37 28Q55 25 73 28L70 35Q55 32 40 35Z"/>
+ <g id="leaf"><path d="M38 58Q-5 42 18 10"/><path fill="currentColor" stroke="none" d="M16 16Q15 7 23 4Q21 12 16 16M13 21Q9 16 14 9L13 21L21 13Q20 21 13 21M11 28Q5 23 8 16L11 28L18 20Q18 27 11 28M11 35Q4 32 4 23L11 35L15 25Q18 32 11 35M14 42Q5 41 3 32L14 42L16 32Q21 37 14 42M19 48Q9 50 6 41L19 48L19 37Q26 43 19 48M26 53Q18 58 11 50L26 53L23 43Q31 45 26 53M35 57Q29 63 20 58L35 57L29 48Q37 49 35 57"/></g>
+ <use href="#leaf" transform="translate(110 0) scale(-1 1)"/>
+ </g></symbol>
+</svg>
+<header>
+ <a href="index.html" aria-label="Max Verstappen home" class="wordmark"><svg viewBox="0 0 166 74" fill="currentColor"><text x="-1" y="46" textLength="166" lengthAdjust="spacingAndGlyphs" font-family="Display,serif" font-size="58" letter-spacing="-4">MAX</text><text x="0" y="72" textLength="165" lengthAdjust="spacingAndGlyphs" font-family="Mona,Arial" font-weight="900" font-size="29" letter-spacing="-1.5">VERSTAPPEN</text></svg></a>
+ <a class="logo" href="index.html" aria-label="Back to top"><img src="assets/mv.svg" alt=""></a>
+ <div class="controls"><a class="btn store" href="https://store.verstappen.com/en/" target="_blank" rel="noopener"><svg class="icon"><use href="#bag"/></svg>Store</a>
+ <button id="menuBtn" aria-expanded="false" aria-controls="overlay" aria-label="Open navigation menu"><i></i><i></i></button></div>
+</header>
+<div id="overlay" hidden role="dialog" aria-modal="true" aria-label="Site navigation">
+ <div class="menuPics"><img src="assets/cockpit.webp" alt=""><img src="assets/profile.webp" alt=""><img src="assets/lion.webp" alt=""><img src="assets/overhead.webp" alt=""></div>
+ <div class="menuLinks">
+ <nav><a href="index.html">Home</a><a href="on-track.html">On track</a><a href="off-track.html">Off track</a><a class="current" href="calendar.html">Calendar</a></nav>
+ <svg class="emblem"><use href="#champ"/></svg><small>Red Bull Racing since 2016</small>
+ <div class="socials"></div>
+ </div>
+</div>
+<main>
+<section class="calhead dark lines"><h1>Upcoming <em>2027 calendar</em></h1>
+ <div class="calrow"><p>The next Formula 1 season starts in Bahrain. Pick a circuit below or see the full list.</p><div><small>2026 standing</small><b>2<sup>nd</sup></b></div><div><small>Next round</small><b data-round></b></div><a class="btn" href="#circuit">Track viewer</a><a class="btn" href="#list">Calendar list</a></div></section>
+<section class="circuit dark lines" id="circuit" aria-label="Circuit viewer">
+ <div class="cframe"><svg class="cedge" aria-hidden="true"><path/></svg>
+  <div class="cname"><span></span></div>
+  <div class="cmeta"><small>When</small><b class="cdate"></b><small class="cround"></small></div>
+  <div class="cmeta right"><small>Round</small><b class="cnum"></b></div>
+  <div class="ctrack"><svg viewBox="-8 -8 160 100" aria-hidden="true"><path class="deep"/><path class="deep two"/><path class="glow"/><path class="edge"/><path class="runner" pathLength="1"/></svg></div>
+  <a class="btn clink" target="_blank" rel="noopener">Race details</a>
+  <div class="cnav"><button class="btn" aria-label="Previous circuit">‹</button><button class="btn" aria-label="Next circuit">›</button></div>
+ </div>
+</section>
+<section class="count dark lines"><svg class="wreath" aria-hidden="true"><use href="#champ"/></svg><small>Until race day in <span data-next></span></small><div class="clock" role="timer" aria-live="off"><b data-d>00</b><i>D</i> <b data-h>00</b><i>H</i> <b data-m>00</b><i>M</i> <b data-s>00</b><i>S</i></div></section>
+<section class="list dark" id="list"><div class="headrow"><h2>Full <em>schedule</em></h2><p>Every round of the season. Dates can change, so check Formula 1’s site before you book anything.</p></div><div class="rounds2"></div></section>
+</main>
+<footer class="dark"></footer>
+</body>
+</html>

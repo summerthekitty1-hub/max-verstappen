@@ -1,6 +1,6 @@
 // A single moving height field shared by the visible paper and dark sections.
 function startContours(reduced){
- const sheets=[...document.querySelectorAll('#cover,.bands,#story,.window,#explore,.partners,footer')].map(el=>{
+ const sheets=[...document.querySelectorAll('#cover,.bands,#story,.window,#explore,.partners,.lines,footer')].map(el=>{
   const layer=document.createElement('canvas')
   layer.className='terrain'
   layer.setAttribute('aria-hidden','true')

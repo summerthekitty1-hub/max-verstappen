@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Off track — Max Verstappen · Fan Edition</title>
+<meta name="description" content="Max Verstappen off track: sim racing, endurance racing, helmets and the Orange Army.">
+<link rel="icon" href="assets/mv.svg">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="motion.css?v=6">
+<link rel="stylesheet" href="redesign.css?v=6">
+<link rel="stylesheet" href="pages.css?v=6">
+<script defer src="assets/lenis.min.js"></script>
+<script defer src="flow.js?v=6"></script>
+<script defer src="season.js?v=6"></script>
+<script defer src="shell.js?v=6"></script>
+<script defer src="pages.js?v=6"></script>
+</head>
+<body class="v2 sub light" data-label="Off track">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="bag" viewBox="0 0 24 24"><path d="M6 8h12q1 0 1.3 1.6l1.4 9q.2 2.2-2 2.2H5.3q-2.2 0-2-2.2l1.4-9Q5 8 6 8ZM8.5 5.8a3.5 3.5 0 0 1 7 0M9.5 10.8q2.5 3 5 0"/></symbol>
+ <symbol id="sign" viewBox="0 0 232 118">
+  <g fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M8 95C22 76 62 24 77 16C80 15 52 64 44 84C41 91 98 28 104 27C108 26 66 96 81 85Q89 79 112 54C117 50 99 76 103 76Q107 76 124 54L115 70Q118 74 135 54L148 35Q132 69 132 95Q153 54 201 7"/>
+   <path d="M168 59C235 4 115 33 35 70C-15 94 14 84 97 68L226 44Q164 61 44 110"/>
+  </g>
+ </symbol>
+ <symbol id="champ" viewBox="0 0 110 62">
+ <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+ <path d="M35 36C26 1 69-6 76 23Q79 36 74 51Q54 57 36 51ZM34 26Q55 22 76 26L72 38Q54 34 37 38ZM36 41Q55 37 75 41M37 45L44 44L48 48H62L66 44L74 45M35 23Q55 19 75 23M39 13Q54 10 70 13M45 7Q54 6 65 7M54 5L55 21M50 5Q44 11 44 22M59 5Q65 10 65 22M37 28Q55 25 73 28L70 35Q55 32 40 35Z"/>
+ <g id="leaf"><path d="M38 58Q-5 42 18 10"/><path fill="currentColor" stroke="none" d="M16 16Q15 7 23 4Q21 12 16 16M13 21Q9 16 14 9L13 21L21 13Q20 21 13 21M11 28Q5 23 8 16L11 28L18 20Q18 27 11 28M11 35Q4 32 4 23L11 35L15 25Q18 32 11 35M14 42Q5 41 3 32L14 42L16 32Q21 37 14 42M19 48Q9 50 6 41L19 48L19 37Q26 43 19 48M26 53Q18 58 11 50L26 53L23 43Q31 45 26 53M35 57Q29 63 20 58L35 57L29 48Q37 49 35 57"/></g>
+ <use href="#leaf" transform="translate(110 0) scale(-1 1)"/>
+ </g></symbol>
+</svg>
+<header>
+ <a href="index.html" aria-label="Max Verstappen home" class="wordmark"><svg viewBox="0 0 166 74" fill="currentColor"><text x="-1" y="46" textLength="166" lengthAdjust="spacingAndGlyphs" font-family="Display,serif" font-size="58" letter-spacing="-4">MAX</text><text x="0" y="72" textLength="165" lengthAdjust="spacingAndGlyphs" font-family="Mona,Arial" font-weight="900" font-size="29" letter-spacing="-1.5">VERSTAPPEN</text></svg></a>
+ <a class="logo" href="index.html" aria-label="Back to top"><img src="assets/mv.svg" alt=""></a>
+ <div class="controls"><a class="btn store" href="https://store.verstappen.com/en/" target="_blank" rel="noopener"><svg class="icon"><use href="#bag"/></svg>Store</a>
+ <button id="menuBtn" aria-expanded="false" aria-controls="overlay" aria-label="Open navigation menu"><i></i><i></i></button></div>
+</header>
+<div id="overlay" hidden role="dialog" aria-modal="true" aria-label="Site navigation">
+ <div class="menuPics"><img src="assets/cockpit.webp" alt=""><img src="assets/profile.webp" alt=""><img src="assets/lion.webp" alt=""><img src="assets/overhead.webp" alt=""></div>
+ <div class="menuLinks">
+ <nav><a href="index.html">Home</a><a href="on-track.html">On track</a><a class="current" href="off-track.html">Off track</a><a href="calendar.html">Calendar</a></nav>
+ <svg class="emblem"><use href="#champ"/></svg><small>Red Bull Racing since 2016</small>
+ <div class="socials"></div>
+ </div>
+</div>
+<main>
+<section class="top2 off lines">
+ <h1><em>Off</em><span>Track</span></h1>
+ <img class="lead photo2" src="assets/garage.webp" alt="Max smiling in the garage">
+ <div class="facts"><span>Max Verstappen</span><span data-age></span></div>
+ <div class="intro"><small>Away from the grid</small><p>When the Grand Prix weekend is over, the racing isn’t. Sims, GT cars and a grandstand that <em>never stops singing.</em></p><p class="side">Everything Max does between race weekends, and the people who do it with him.</p></div>
+</section>
+<section class="say lines ">
+ <svg class="wreath" aria-hidden="true"><use href="#champ"/></svg><small>Red Bull Racing since 2016</small>
+ <div class="sayrow"><h2 data-words>Same *racer,* different *seat.* No cameras, no podium, just one more *lap.*</h2><img class="float " src="assets/profile.webp" alt=""></div>
+</section>
+<section class="feats">
+<article class="feat "><figure><figcaption>Endurance racing</figcaption><img src="assets/gt.webp" alt="Beyond <em>F1</em>" loading="lazy"></figure><div><h2>Beyond <em>F1</em></h2><p>A different car, longer stints and a crew of drivers sharing one seat. Verstappen Racing competes in GT racing around the world.</p><a class="btn" href="https://racing.verstappen.com/" target="_blank" rel="noopener">Verstappen Racing</a></div></article>
+<article class="feat flip"><figure><figcaption>Sim racing</figcaption><img src="assets/cockpit.webp" alt="Team <em>Redline</em>" loading="lazy"></figure><div><h2>Team <em>Redline</em></h2><p>Max often heads back to the simulator to race online with Team Redline, one of the best-known names in sim racing.</p><a class="btn" href="https://racing.verstappen.com/team-redline/" target="_blank" rel="noopener">Meet the team</a></div></article>
+<article class="feat "><figure><figcaption>Behind the scenes</figcaption><img src="assets/conversation.webp" alt="Max <em>&amp; GP</em>" loading="lazy"></figure><div><h2>Max <em>&amp; GP</em></h2><p>Max and race engineer Gianpiero Lambiase look back at their years together, from a first win in Spain to four world titles.</p><a class="btn" href="https://news.verstappen.com/en/article/6396/" target="_blank" rel="noopener">Read the interview</a></div></article>
+<article class="feat flip"><figure><figcaption>Design</figcaption><img src="assets/delft.webp" alt="Delft <em>blue</em>" loading="lazy"></figure><div><h2>Delft <em>blue</em></h2><p>The Dutch Grand Prix helmet brought traditional blue and white pottery to the grid at Zandvoort.</p><a class="btn" href="https://news.verstappen.com/en/article/6397/" target="_blank" rel="noopener">See the exhibition</a></div></article>
+<article class="feat "><figure><figcaption>At the circuit</figcaption><img src="assets/fans.webp" alt="Orange <em>Army</em>" loading="lazy"></figure><div><h2>Orange <em>Army</em></h2><p>Whole grandstands turn orange when he races. Find the stands where the supporters gather.</p><a class="btn" href="https://www.verstappen.com/tickets" target="_blank" rel="noopener">Grandstands</a></div></article>
+</section>
+<section class="more lines"><svg class="wreath" aria-hidden="true"><use href="#champ"/></svg><p>Back to the day job</p><a class="btn" href="on-track.html">View on track</a></section>
+</main>
+<footer class="dark"></footer>
+</body>
+</html>
