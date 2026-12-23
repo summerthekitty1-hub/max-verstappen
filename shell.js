@@ -42,7 +42,7 @@ const Shell = (function () {
     const panel = make(`<div class="panel dark">
       <p class="line"><svg class="v2sign" viewBox="0 0 232 118" aria-hidden="true"><use href="#sign"/></svg>Always <em>flat</em><br><em>out</em> to win.</p>
       <svg class="driver" viewBox="0 0 1000 885" aria-hidden="true"><defs><clipPath id="v2cut"><path d="${CUT}"/></clipPath></defs>
-        <image href="assets/max-front.webp" width="1000" height="1000"/>
+        <image href="assets/max-front.webp" x="-94" y="4" width="1216" height="1368"/>
         <svg x="136.8" y="-28" width="760" height="760" viewBox="0 0 640 640"><image href="assets/front.webp" width="640" height="640" clip-path="url(#v2cut)"/></svg></svg>
       <nav class="col" aria-label="Pages"><small>Pages</small><a href="${home}">Home</a><a href="on-track.html">On track</a><a href="off-track.html">Off track</a><a href="calendar.html">Calendar</a><a class="shoplink" href="https://store.verstappen.com/en/" target="_blank" rel="noopener">Store</a></nav>
       <div class="col follow"><small>Follow Max</small>${socials.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>

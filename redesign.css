@@ -155,7 +155,7 @@ html:has(.v2){overflow-x:clip}
 .portrait,.v2 .marquee,.fullshot img,.sub .float,.v2 footer .driver{will-change:transform}
 .v2 .bigsign{filter:none}
 .v2 #wire,.v2 #paint,.v2 #wake,.v2 .terrain{contain:strict}
-/* Straight-on portrait: centred on his head, cropped just above the bottom of the photo */
-.portrait{height:113%;top:1.5%;transform:translateX(-51.7%)}
-@media(max-aspect-ratio:1/1){.portrait{height:min(100%,128vw);top:auto;bottom:-6%}}
-@media(max-aspect-ratio:3/4){.portrait{height:min(84%,175vw);bottom:-5%}}
+/* Straight-on portrait: centred on his head, cropped at the chest */
+.portrait{height:154.6%;top:1.9%;transform:translateX(-50.2%)}
+@media(max-aspect-ratio:1/1){.portrait{height:min(137%,175vw);top:auto;bottom:calc(-6% - min(37.5%,48vw))}}
+@media(max-aspect-ratio:3/4){.portrait{height:min(115%,239vw);bottom:calc(-5% - min(31.5%,65.6vw))}}
