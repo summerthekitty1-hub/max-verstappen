@@ -8,7 +8,7 @@ body{overflow-x:clip}
 .stage .badge,.stage .scroll,.stage .autograph,.stage #brush{opacity:var(--controls)}
 .ink,.bands{position:absolute;inset:0;pointer-events:none}
 .bands{display:flex;flex-direction:column;justify-content:center;background:var(--ink);color:#f8f8f2;overflow:hidden}
-.band{font:800 min(12svh,10vw)/.94 Inter,sans-serif;text-transform:uppercase;letter-spacing:-.074em;white-space:nowrap;position:relative;width:max-content;left:50%;will-change:transform}
+.band{font:800 min(12svh,10vw)/.94 Mona,sans-serif;text-transform:uppercase;letter-spacing:-.074em;white-space:nowrap;position:relative;width:max-content;left:50%;will-change:transform}
 .band:first-of-type{font:normal min(12.6svh,10.5vw)/1 Display,serif;letter-spacing:-.065em;color:var(--hot)}
 .ink{opacity:var(--fill);background:#15171b}
 .terrain,#wake{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}

@@ -56,7 +56,7 @@ function articles(key){
 const credits=`<div class="credits">
 <p>This independent fan project is unaffiliated with Max Verstappen, his team and Formula 1. The design is inspired by ${ext('https://landonorris.com/','Lando Norris’s website by OFF+BRAND')}.</p>
 <p>Portrait, calendar and race photography from ${ext(official+'/en/drivers/max-verstappen','Formula 1')}, ${ext('https://www.redbullracing.com/','Red Bull Racing')} and ${ext('https://www.verstappen.com/','Verstappen.com')}. Helmet and apparel imagery from Fanatics, Red Bull Shop, F1-Gate and the respective product photographers. The 2026 helmet view uses product photography from Fanatics. Smooth scrolling uses ${ext('assets/lenis.txt','Lenis')}. All marks and imagery belong to their owners.</p>
-<p>Circuit outlines adapted from ${ext('https://github.com/bacinger/f1-circuits','F1 Circuits by Tomislav Bacinger')}. Typefaces are ${ext('assets/inter.txt','Inter')}, ${ext('assets/barlowcondensed.txt','Barlow Condensed')} and ${ext('assets/bodonimoda.txt','Bodoni Moda')}. ${ext('assets/circuits.txt','Circuit license')}.</p></div>`
+<p>Circuit outlines adapted from ${ext('https://github.com/bacinger/f1-circuits','F1 Circuits by Tomislav Bacinger')}. Typefaces are ${ext('assets/monasans.txt','Mona Sans')} and ${ext('assets/bodonimoda.txt','Bodoni Moda')}. ${ext('assets/circuits.txt','Circuit license')}.</p></div>`
 const sections={
  'on-track':['On','track','Red Bull Racing · Since 2016',()=>articles('on-track')],
  'off-track':['Off','track','Away from the paddock',()=>articles('off-track')],

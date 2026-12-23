@@ -4,8 +4,9 @@
 /* ---- Part 1. Helmet wireframe. Replaces the old .draft outline. */
 (function () {
   const STRENGTH = 0.95   // darkness of the lines, 0 to 1
-  const SPEED = 2000      // milliseconds for one scan, top to bottom
-  const EVERY = 4000      // milliseconds between the start of one scan and the next
+  const SPEED = 710       // milliseconds for the scan to travel from the top of the helmet to the chin
+  const EVERY = 1000      // milliseconds between the start of one scan and the next
+  const FADE = 650        // milliseconds for a line to fade after the scan has passed it
   const THICKNESS = 0.42  // line width, in 1/640ths of the helmet box
 
   const visor = document.querySelector('.visor')
@@ -209,8 +210,8 @@
 
   // ---- Drawing. The mesh is rendered once; each frame only moves the scan mask over it.
   const sheet = document.createElement('canvas'), mask = document.createElement('canvas')
-  const TRAIL = 690 // one scan travels slightly further than the helmet is tall
-  const PERIOD = TRAIL * Math.max(1, EVERY / SPEED) // the rest is the pause
+  const PACE = 573 / SPEED // the helmet is 573 units tall
+  const TRAIL = PACE * FADE, PERIOD = Math.max(PACE * EVERY, 660)
   let size = 0, frame = 0, seen = true
   function build() {
     const next = Math.min(2160, Math.max(700, Math.round(visor.clientWidth * Math.min(2, devicePixelRatio))))
@@ -233,7 +234,7 @@
       const u = Math.min(1, Math.abs(x * 4 + 2 - CX) / 212), bend = 30 * Math.sqrt(1 - u * u)
       for (let n = -1; n < 3; n++) {
         const y = (n + 1) * PERIOD - TRAIL + bend, f = g.createLinearGradient(0, y, 0, y + TRAIL)
-        ;[[0, 0], [.12, .04], [.4, .2], [.65, .5], [.85, .9], [.94, 1], [.998, 1], [1, 0]].forEach(([p, a]) => f.addColorStop(p, `rgba(0,0,0,${a})`))
+        ;[[0, 0], [.14, .05], [.27, .15], [.4, .25], [.53, .36], [.66, .55], [.78, .74], [.91, .96], [.98, 1], [.998, 1], [1, 0]].forEach(([p, a]) => f.addColorStop(p, `rgba(0,0,0,${a})`))
         g.fillStyle = f; g.fillRect(x, y, 1, TRAIL)
       }
     }
@@ -246,7 +247,7 @@
     view.globalAlpha = 1
     if (still) return
     view.globalCompositeOperation = 'destination-in'
-    const shift = (now * TRAIL / SPEED) % PERIOD
+    const shift = (now * PACE) % PERIOD
     view.drawImage(mask, 0, PERIOD - shift, 160, 640, 0, 0, size, size)
   }
   function tick(now) {
@@ -285,13 +286,30 @@
   .v2 #story h2{font-size:min(7.3vw,13.2svh);line-height:.93;letter-spacing:-.055em;max-width:88vw;margin:26px auto 0;text-wrap:balance}
   .v2 #story h2 .w{display:inline-block;margin:0 -.02em;padding:0 .02em;clip-path:inset(-.1em -.1em calc(var(--h,0)*100%) -.1em);transform:translateY(calc(var(--h,0)*.45em))}
   .v2 #story h2 em{letter-spacing:-.055em}
-  .v2 .copy p{max-width:470px}
+  .v2 .copy p,.v2 .copy .btn{display:none}
+  .v2 .scroll,.v2 .mvstamp,.v2 .progress{display:none!important}
+  .v2 .bigsign{width:min(54vw,100svh)}
+  /* Header buttons shrink a little once you scroll */
+  .v2{--size:clamp(46px,3.9vw,66px)}
+  .v2 header .btn,.v2 header #menuBtn{transition:height .35s,width .35s,font-size .35s,background .25s,color .25s}
+  .v2.v2moved header .btn,.v2.v2moved header #menuBtn{height:clamp(44px,3.45vw,58px);font-size:clamp(15px,1.15vw,20px)}
+  .v2 .btn{font-size:clamp(15px,1.18vw,21px);letter-spacing:.005em}
+  .v2 .btn .arrow{width:.72em;height:.72em;margin-left:.7em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.6,.5,1);flex:none}
+  .v2 .btn:hover .arrow,.v2 .split a:hover .arrow{transform:translate(2px,-2px) rotate(8deg) scale(1.15)}
+  .v2 .split .btn{width:var(--size);padding:0;font-size:22px}.v2 .split .btn .arrow{margin:0}
+  /* Loading screen */
+  .v2load{position:fixed;inset:0;z-index:99;background:var(--hot);display:grid;place-items:center;clip-path:inset(0 0 0 0);animation:v2lift .75s cubic-bezier(.7,0,.2,1) 1.25s forwards}
+  .v2load svg{width:clamp(54px,4.6vw,84px);overflow:visible}
+  .v2load path{fill:var(--ink);animation:v2build .8s cubic-bezier(.2,.8,.2,1) both}
+  .v2load small{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:10px}
+  @keyframes v2build{0%{transform:translateY(60%) scale(.3);opacity:0}40%{opacity:1}100%{transform:none}}
+  @keyframes v2lift{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
   /* Journal */
   .v2 .journal{background:rgb(var(--jb,19 22 27))!important;color:rgb(var(--jc,251 251 247))}
   .v2 .journal .window{background:none}
   .v2 .strip{gap:7vw;padding:0 9vw;align-items:stretch;box-sizing:border-box;height:100%}
   .v2 .strip figure.photo{margin:0;width:auto;display:flex;flex-direction:column-reverse}
-  .v2 .strip figure.photo figcaption{font:700 11px/1.2 Inter,Arial;margin:0 0 9px;letter-spacing:.01em}
+  .v2 .strip figure.photo figcaption{font:700 11px/1.2 Mona,Arial;margin:0 0 9px;letter-spacing:.01em}
   .v2 .strip figure.photo img{width:var(--w);height:var(--ht);object-fit:cover;object-position:var(--at,50% 50%)}
   .v2 .strip .mono img{filter:grayscale(1) contrast(1.05);opacity:.62}
   .v2 .duo{display:flex;flex-direction:column;justify-content:space-between;padding:11svh 0 7svh}
@@ -300,8 +318,7 @@
   .v2 .hero-shot{display:flex;flex-direction:column;justify-content:center;gap:4.5svh;padding:9svh 0 5svh}
   .v2 .note{font:400 clamp(20px,1.75vw,34px)/1.12 Display,serif;letter-spacing:-.02em;margin:0;max-width:17em}
   .v2 .note .v2sign{display:block;width:74px;margin-top:14px;color:var(--hot)}
-  .v2 .strip .stat{align-self:center}
-  .v2 .strip .stat.last{height:74svh;width:min(48vw,66svh)}
+  .v2 .note b{font-weight:400;color:var(--hot)}
   /* On and off track */
   .v2 .split h2{position:relative}
   .v2 .scrawl{position:absolute;overflow:visible;width:64%;top:-12%;right:-4%;z-index:2;fill:none;stroke:var(--hot);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;rotate:-6deg}
@@ -310,10 +327,11 @@
   .v2 .split a:hover .scrawl path,.v2 .split a:focus-visible .scrawl path{stroke-dashoffset:0;opacity:1}
   .v2 .split a:hover .scrawl path+path{transition-delay:.28s}
   .v2 .split a:hover em{color:inherit}
+  .v2 .split img,.v2 .split a+a img{mix-blend-mode:normal;filter:none;width:34%;top:50%}
+  .v2 .split a:first-child img{left:-14%}.v2 .split a+a img{right:-17%}
   /* Helmet wall */
   .v2 #helmets{background:#0e1013;color:var(--paper);padding:7vw var(--gap) 9vw;text-align:left;position:relative;z-index:2;overflow:visible}
   .v2 header .wordmark,.v2 header .logo{transition:opacity .25s,color .2s,filter .2s}
-  .v2.v2quiet header .wordmark,.v2.v2quiet header .logo{opacity:0!important;pointer-events:none}
   .v2 #helmets::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-3.4vw;height:7vw;background:#0e1013;border-radius:0 0 50% 50%;z-index:-1}
   .v2 .headrow{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px}
   .v2 .headrow h2,.v2 #helmets .headrow h2{font-size:clamp(44px,5.1vw,130px);line-height:.9;letter-spacing:-.055em;margin:0}
@@ -321,17 +339,19 @@
   .v2 #helmets .headrow em{color:var(--hot)}
   .v2 .headrow p{max-width:25em;margin:.4em 0 0;font-size:clamp(15px,1.16vw,22px);line-height:1.28}
   .v2 .carousel,.v2 #helmets>[aria-live],.v2 #helmets>.dots,.v2 #helmets>small{display:none}
-  .v2 .collection{max-width:none;margin:6vw 0 0;gap:var(--gap);grid-template-columns:repeat(3,1fr);padding-bottom:7vw}
+  .v2 .collection{max-width:none;margin:6vw 0 0;gap:var(--gap);grid-template-columns:repeat(4,1fr);padding-bottom:9vw}
   .v2 .sample{background:none!important;overflow:visible;border-radius:0;padding:0 0 34px;color:inherit;text-align:right;display:block;height:max-content}
-  .v2 .sample:nth-child(3n+2){top:7vw}
+  .v2 .sample:nth-child(2n){top:9vw}
   .v2 .sample::after{display:none}
-  .v2 .sample .frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-2;fill:#f6f6f1;stroke:rgba(255,255,255,.4);stroke-width:1;transition:fill .35s}
-  .v2 .sample:hover .frame,.v2 .sample[aria-pressed=true] .frame{fill:#ffd9c7}
-  .v2 .sample .pic2{display:grid;place-items:center;aspect-ratio:1.12;overflow:hidden}
-  .v2 .sample img{width:auto;height:84%;margin:0;aspect-ratio:1}
-  .v2 .sample .tag{position:absolute;right:2px;bottom:4px;font:800 clamp(12px,1vw,18px)/1 Inter,Arial;text-transform:none;letter-spacing:-.02em}
+  .v2 .sample .frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-2;fill:transparent;stroke:rgba(255,255,255,.34);stroke-width:1;transition:fill .35s}
+  .v2 .sample:hover .frame,.v2 .sample[aria-pressed=true] .frame{fill:#1a1e24;stroke:var(--hot)}
+  .v2 .sample .pic2{display:grid;place-items:center;aspect-ratio:.96;overflow:hidden}
+  .v2 .sample .pic2 img{width:74%;height:auto;margin:4% 0 0;aspect-ratio:1;mix-blend-mode:normal;filter:none;clip-path:none;scale:none;object-fit:contain}
+  .v2 .sample:hover .pic2 img,.v2 .sample:focus-visible .pic2 img{transform:scale(1.08) rotate(-5deg)}
+  .v2 .sample.shot .pic2{margin:1px;border-radius:6px;clip-path:polygon(0 0,100% 0,100% calc(100% - 1px),0 calc(100% - 1px))}.v2 .sample.shot .pic2 img{width:100%;height:100%;margin:0;object-fit:cover;object-position:45% 50%}
+  .v2 .sample .tag{position:absolute;right:2px;bottom:4px;font:800 clamp(12px,1vw,18px)/1 Mona,Arial;text-transform:none;letter-spacing:-.02em}
   .v2 .sample .tag i{font-style:normal;color:var(--hot);margin-left:.7em}
-  .v2 .sample .about{position:absolute;left:18px;top:18px;right:30%;text-align:left;color:var(--ink);font:500 clamp(13px,.95vw,17px)/1.3 Inter,Arial;text-transform:none;opacity:0;translate:0 8px;transition:.3s}
+  .v2 .sample .about{position:absolute;left:16px;top:16px;right:16px;text-align:left;color:var(--paper);font:500 clamp(12px,.86vw,16px)/1.3 Mona,Arial;text-transform:none;opacity:0;translate:0 8px;transition:.3s}
   .v2 .sample:hover .about,.v2 .sample:focus-visible .about,.v2 .sample[aria-pressed=true] .about{opacity:1;translate:0 0}
   .v2 .wallend{text-align:center;padding:7vw 0 2vw}
   .v2 .wallend .wreath{color:var(--hot)}
@@ -359,6 +379,9 @@
   @keyframes v2run{to{transform:translateX(-50%)}}
   /* Social fan */
   .v2 .deck img{border-radius:11%}
+  .v2 .fan .socials{display:none}
+  .v2 .fan h2{line-height:.86;font-size:min(6vw,10svh)}.v2 .fan h2 em{letter-spacing:-.05em}
+  .v2 .deck{width:min(18.5vw,33svh);aspect-ratio:.58;margin:6svh auto 8svh}
   .v2 .paddock{background:linear-gradient(var(--paper) 55%,#ffe9d6 76%,var(--hot))}
   /* Footer */
   .v2 footer{background:var(--hot);padding:0 var(--gap) var(--gap);position:relative;color:var(--paper)}
@@ -370,13 +393,13 @@
   .v2 footer .driver{position:absolute;left:50%;bottom:-1px;height:66%;translate:-46% calc(var(--rise,0)*22%);z-index:2;max-width:none;overflow:visible}
   .v2 footer .col{align-self:end;justify-self:start;margin:0 0 17svh 12vw;text-align:center;z-index:3;display:grid;gap:2px}
   .v2 footer .col+.col{justify-self:end;margin:0 12vw 17svh 0}
-  .v2 footer .col small{font:700 11px/1.2 Inter,Arial;text-transform:uppercase;margin-bottom:12px;opacity:.8}
+  .v2 footer .col small{font:700 11px/1.2 Mona,Arial;text-transform:uppercase;margin-bottom:12px;opacity:.8}
   .v2 footer .col a{font:clamp(24px,2vw,40px)/1.02 Cond;text-transform:uppercase}
   .v2 footer .col .shoplink{color:var(--hot);margin-top:16px;font-size:clamp(17px,1.3vw,26px)}
   .v2 footer .marquee{position:absolute;bottom:5svh;left:0;color:var(--hot);z-index:1;margin:0!important}
-  .v2 footer .marquee span{font:900 italic clamp(16px,1.5vw,30px)/1 Inter;text-transform:uppercase;letter-spacing:-.05em;margin-right:5vw}
+  .v2 footer .marquee span{font:900 italic clamp(16px,1.5vw,30px)/1 Mona;text-transform:uppercase;letter-spacing:-.05em;margin-right:5vw}
   .v2 footer .btn{position:absolute;left:50%;bottom:4svh;translate:-50% 0;z-index:4}
-  .v2 footer .legal{display:flex;justify-content:space-between;align-items:end;color:var(--ink);font:700 clamp(11px,.86vw,15px)/1.2 Inter;height:0}
+  .v2 footer .legal{display:flex;justify-content:space-between;align-items:end;color:var(--ink);font:700 clamp(11px,.86vw,15px)/1.2 Mona;height:0}
   .v2 footer .legal>*{translate:0 -8px}
   .v2 footer .legal a:hover{color:white}
   /* Menu */
@@ -397,6 +420,7 @@
    .v2 #shop>div.pitch{position:static;translate:none;width:auto;order:-1}.v2 #shop h2{font-size:19vw}
    .v2 #shop .piece{position:static;translate:none;width:100%;height:92vw}.v2 #shop .crowd,.v2 #shop .lid{display:none}.v2 #shop .cap{height:60vw}
    .v2 .partners{padding:90px 0 70px}.v2 .partners .big{width:100vw}.v2 .partners .marquee{flex-direction:row;margin-top:70px!important}.v2 .marquee a{margin-right:44px}.v2 .marquee img{width:60px}
+   .v2 .split a:first-child img{width:62%;left:-26%}.v2 .split a+a img{width:62%;right:-30%}.v2 .fan h2{font-size:14vw}.v2 .deck{width:34vw}
    .v2 footer .panel{height:max(720px,92svh)}.v2 footer .line{font-size:13vw;top:9%}.v2 footer .line .v2sign{width:46vw}
    .v2 footer .col{margin:0 0 0 7vw;align-self:start;margin-top:270px}.v2 footer .col+.col{margin:270px 7vw 0 0}.v2 footer .driver{height:45%}
   }
@@ -404,9 +428,15 @@
   `
   document.head.append(css)
 
+  if (!still && !document.hidden) {
+    const load = make('<div class="v2load" aria-hidden="true"><svg viewBox="0 0 120 58"><path d="M0 0H26L60 34L94 0H120L60 58Z"/><path style="animation-delay:.14s" d="M0 56L22 34L36 47L28 56Z"/><path style="animation-delay:.26s" d="M120 56L98 34L84 47L92 56Z"/></svg><small>Loading Max</small></div>')
+    document.body.append(load)
+    setTimeout(() => load.remove(), 2300)
+  }
+
   // Statement: every word is revealed as it scrolls into view
   const title = $('#story h2')
-  title.innerHTML = 'The *youngest* winner in F1 history. Four straight *titles.* Still flat out from lights to *flag.*'.split(' ')
+  title.innerHTML = 'The *youngest* winner in F1 history. Four straight *titles* and never once backing off. Flat out from lights to *flag,* on and off the track.'.split(' ')
     .map(w => { const e = w[0] === '*'; w = w.replace(/\*/g, ''); return `<span class="w">${e ? `<em>${w}</em>` : w}</span>` }).join(' ')
   const words = [...title.querySelectorAll('.w')]
 
@@ -414,7 +444,6 @@
   const strip = $('.strip'), old = {}
   strip.querySelectorAll('figure').forEach(f => { old[f.querySelector('img').src.split('/').pop().split('.')[0]] = f })
   $$('.strip figure img[data-full]').forEach(i => { old[i.dataset.full.split('/').pop().split('.')[0]] = i.closest('figure') })
-  const stats = [...strip.querySelectorAll('.stat')]
   function photo(name, caption, w, h, at, mono) {
     const f = old[name] || make(`<figure><img src="assets/${name}.webp" alt="${caption}"><figcaption></figcaption></figure>`)
     f.querySelector('figcaption').textContent = caption
@@ -427,16 +456,18 @@
   strip.replaceChildren(
     group('duo', photo('cockpit', 'In the cockpit', '23vw', '33svh', '62% 50%'), photo('profile', 'Before the start', '17vw', '30svh', '50% 18%', 1)),
     group('hero-shot', note('First Grand Prix at 17.<br>First win at 18.', 1), photo('victory', 'Abu Dhabi GP, 2026', 'min(43vw,76svh)', '58svh', '50% 50%')),
-    group('duo flip', photo('delft', 'Delft blue helmet', '15vw', '24svh', '45% 50%', 1), photo('lion', 'Ready for the grid', '21vw', '35svh', '60% 50%')),
-    stats[0],
+    group('duo flip', photo('delft', 'Delft blue, 2026', '15vw', '24svh', '45% 50%', 1), photo('lion', 'Ready for the grid', '21vw', '35svh', '60% 50%')),
     group('duo', photo('conversation', 'Max and GP', '16vw', '25svh', '60% 50%', 1), photo('overhead', 'Yas Marina, 2026', '19vw', '40svh', '24% 50%')),
-    group('hero-shot', photo('fans', 'The Orange Army', 'min(44vw,78svh)', '60svh', '50% 50%'), note('Whole grandstands turn orange when he comes past.')),
+    group('hero-shot', photo('fans', 'The Orange Army', 'min(44vw,78svh)', '60svh', '50% 50%'), note('<b>19</b> wins from 23 races in 2023. Whole grandstands turned orange.')),
     group('duo flip', photo('garage', 'In the garage', '16vw', '25svh', '50% 40%', 1), photo('studio', 'Season portrait', '17vw', '34svh', '50% 25%')),
-    stats[1])
+    group('hero-shot last', photo('gt', 'Endurance racing', 'min(46vw,80svh)', '62svh', '50% 60%'), note('When the Grand Prix weekend is over, he goes racing somewhere else.')))
   const journal = $('.journal')
 
   // On and off track: handwriting drawn over the title on hover
   const ink = { on: ['M52 14C10 20 2 92 42 94C86 92 92 12 50 16', 'M104 94C110 70 114 52 118 38C116 78 144 24 154 40C162 54 146 88 166 92C176 92 184 84 190 72'], off: ['M48 14C8 20 0 92 38 94C80 92 86 12 46 16', 'M86 118C104 84 128 4 142 8C152 16 120 58 108 68M88 60L132 52M132 118C150 84 174 4 188 8C198 16 166 58 154 68M136 58L184 48'] }
+  $$('.split img').forEach((img, i) => { delete img.dataset.full; img.src = 'assets/cut-' + (i ? 'orange' : 'dutch') + '.webp' })
+  const arrow = '<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3H13V11"/></svg>'
+  $$('.split .btn').forEach(b => { b.innerHTML = arrow })
   $$('.split h2').forEach((h, i) => h.append(make(`<svg class="scrawl" viewBox="0 0 200 120" aria-hidden="true">${ink[i ? 'off' : 'on'].map(d => `<path pathLength="1" d="${d}"/>`).join('')}</svg>`)))
 
   // Helmet wall
@@ -447,10 +478,17 @@
   const row = make('<div class="headrow"></div>')
   wall.prepend(row)
   row.append(heading, make('<p>From Dutch lions to Delft pottery. The designs Max has worn while winning titles, and the one-offs made for special weekends.</p>'))
-  const about = typeof helmets !== 'undefined' ? helmets.map(h => h[2]) : []
+  const extra = [['front', 'Season, front · 2026', 'The view every rival gets in the mirrors: the lion on the crown, the flag down the sides.']]
+  extra.forEach(([src, title]) => $('.collection').append(make(`<button class="sample" aria-label="View ${title}"><img loading="lazy" alt="" src="assets/${src}.webp"><span>${title}</span></button>`)))
+  $('.collection').append(make('<button class="sample" aria-label="View Delft exhibition 2026"><img loading="lazy" alt="" src="assets/delft.webp"><span>On display · 2026</span></button>'))
+  const about = typeof helmets !== 'undefined' ? helmets.map(h => h[2]).concat(extra[0][2], 'The Delft blue helmet next to the pottery that inspired it.') : []
   $$('.sample').forEach((card, i) => {
     const label = card.querySelector('span'), [name, year] = label.textContent.split(' · '), box = make('<div class="pic2"></div>')
-    box.append(card.querySelector('img'))
+    const picture = card.querySelector('img'), file = (picture.dataset.full || picture.src).split('/').pop()
+    delete picture.dataset.full
+    if (file === 'delft.webp') card.classList.add('shot')
+    else picture.src = 'assets/cut-' + file
+    box.append(picture)
     label.className = 'tag'; label.innerHTML = `${name}<i>${year}</i>`
     card.prepend(make('<svg class="frame" aria-hidden="true"><path/></svg>'), box, make(`<div class="about">${about[i] || ''}</div>`))
   })
@@ -503,10 +541,15 @@
   if (socials) panel.querySelector('.follow').append(...socials.children)
   foot.replaceChildren(panel, make('<div class="legal"><span>Independent fan site · Unofficial</span><a href="#credits">Credits</a></div>'))
 
+  // Social heading on two lines, and arrows on the text buttons
+  const social = $('.fan h2')
+  if (social) social.innerHTML = 'What’s up<br><em>off the grid</em>'
+  $$('.wallend .btn, #shop .btn, footer .btn').forEach(b => b.insertAdjacentHTML('beforeend', arrow))
+
   // Outlines with the stepped tab, drawn in real pixels so corners never stretch
   function shapes() {
     for (const card of $$('.sample')) {
-      const w = card.clientWidth, h = card.clientHeight - 8, r = 7, s = 26, x = w * (w < 260 ? .22 : .56)
+      const w = card.clientWidth, h = card.clientHeight - 8, r = 7, s = 26, x = w * (w < 260 ? .2 : w < 400 ? .42 : .52)
       card.querySelector('.frame path').setAttribute('d', `M${r} 0H${w - r}Q${w} 0 ${w} ${r}V${h - s - r}Q${w} ${h - s} ${w - r} ${h - s}H${x + 22}Q${x + 13} ${h - s} ${x + 8} ${h - s + 6}L${x - 6} ${h - 6}Q${x - 11} ${h} ${x - 20} ${h}H${r}Q0 ${h} 0 ${h - r}V${r}Q0 0 ${r} 0Z`)
     }
     const w = panel.clientWidth, h = panel.clientHeight, r = 14, top = 26, c = w / 2, a = Math.min(130, w * .16), f = 26, m = Math.min(235, w * .3)
@@ -514,7 +557,6 @@
   }
 
   // One scroll handler: read every position first, then write
-  const cards = $('.collection')
   let queued = false
   function frame() {
     queued = false
@@ -529,8 +571,7 @@
       journal.style.setProperty('--jc', blend([251, 251, 247], [19, 22, 27]))
       journal.classList.toggle('dark', t < .5)
     }
-    const cr = cards.getBoundingClientRect()
-    document.body.classList.toggle('v2quiet', cr.top < 84 && cr.bottom > 60)
+    document.body.classList.toggle('v2moved', scrollY > h * .25)
     if (sr.top < h && sr.bottom > 0) shop.style.setProperty('--p', still ? 0 : (h - sr.top) / (h + sr.height) - .5)
     if (!still && pr.top < h * 1.1 && pr.bottom > 0) { const p = range(h - pr.top, h * .25, h * .85); big.forEach((b, i) => { b.style.strokeDashoffset = 1.002 * (1 - range(p, i * .33, i * .33 + .34)) ; b.style.opacity = p > i * .33 ? 1 : 0 }) }
     if (fr.top < h) panel.style.setProperty('--rise', still ? 0 : 1 - ease(range(h - fr.top, h * .2, fr.height)))

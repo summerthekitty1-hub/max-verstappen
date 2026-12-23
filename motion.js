@@ -76,40 +76,32 @@ function startMotion(){
   paper.clearRect(0,0,wake.width,wake.height)
  }
  let idleStart=performance.now(),overHelmet=false,stopTimer
- function sweep(now){
-  if(reduced||blocked||overHelmet||document.body.classList.contains('menu')||document.querySelector('dialog[open]'))return
+ // While nobody is touching the helmet, a stroke snakes down it, waits, then snakes back up.
+ const PASS=1900,REST=2000
+ let auto=false
+ function autopilot(now){
+  if(reduced||blocked||overHelmet||lock||document.body.classList.contains('menu')||document.querySelector('dialog[open]')){stopAuto(now);return}
   const dt=now-idleStart
   if(dt<0)return
-  const pass=Math.floor(dt/3450),p=(dt%3450)/2380
-  if(p>=1)return
-  const m=paint.width,path=new Path2D()
-  const tilt=pass%4<2?1:-1
-  const center=pass%2?1.09-1.18*p:1.18*p-.09
-  const amplitude=.077*Math.sin(Math.PI*p)
-  for(let j=0;j<=200;j++){
-   const u=(j<=100?j:200-j)/100
-   const x=-.72+u*2.05
-   const mid=center+tilt*(.094*(x-.5)+.048*Math.sin(6*x+7*p))
-   const width=amplitude*(.98+.34*Math.cos(7*x-9*p))*Math.sin(Math.PI*u)
-   path.lineTo(x*m,(mid+(j<=100?-width:width))*m)
-  }
-  path.closePath()
-  paper.save()
-  paper.setTransform(layout.scale,0,0,layout.scale,layout.left,layout.top)
-  paper.fillStyle='rgba(48,46,37,.068)'
-  paper.fill(path)
-  paper.restore()
-  ctx.save()
-  ctx.clip(path)
-  ctx.drawImage(cutout,0,0)
-  ctx.restore()
+  const pass=Math.floor(dt/(PASS+REST)),p=(dt%(PASS+REST))/PASS
+  if(p>1){stopAuto(now);return}
+  const across=p*Math.PI*4,x=.5-.74*Math.cos(across)
+  const down=-.02+1.05*p+.028*Math.sin(across*2),y=pass%2?1-down:down
+  if(!auto){auto=active=true;head={x,y};startTime=now;lastTime=now-16;trace=[]}
+  goal={x,y}
+  schedule()
+ }
+ function stopAuto(now){
+  if(!auto)return
+  auto=false
+  if(active){active=false;released=now}
  }
  function draw(now){
   frame=0
   if(!layout)return
   clear()
   if(blocked)return
-  if(!goal){sweep(now);return}
+  if(!goal)return
   const dt=Math.min(50,Math.max(1,now-lastTime))
   lastTime=now
   const follow=reduced?1:1-Math.exp(-dt/42)
@@ -179,7 +171,7 @@ function startMotion(){
   if(!reduced)schedule()
  }
  function resetPaint(){
-  active=false;goal=head=null;trace=[]
+  auto=active=false;goal=head=null;trace=[]
   cover.classList.remove('hovering')
   clear()
  }
@@ -191,6 +183,7 @@ function startMotion(){
   else schedule()
  }
  function point(x,y){
+   if(auto){auto=active=false}
    if(blocked||scrollY>hero.offsetHeight)return
    overHelmet=x>.095&&x<.905&&y>-.02&&y<1.04
    idleStart=performance.now()+780
@@ -219,12 +212,8 @@ function startMotion(){
    leave()
  }
  cover.addEventListener('pointerleave',away)
- let lastSweep=0
  function tick(now){
-   if(!blocked&&!overHelmet&&!goal&&now-lastSweep>=6){
-    lastSweep=now
-    schedule()
-   }
+   autopilot(now)
    requestAnimationFrame(tick)
  }
  if(!reduced)requestAnimationFrame(tick)
