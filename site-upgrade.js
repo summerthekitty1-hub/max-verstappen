@@ -309,7 +309,13 @@
 
   // On and off track: handwriting drawn over the title on hover
   const ink = { on: ['M52 14C10 20 2 92 42 94C86 92 92 12 50 16', 'M104 94C110 70 114 52 118 38C116 78 144 24 154 40C162 54 146 88 166 92C176 92 184 84 190 72'], off: ['M48 14C8 20 0 92 38 94C80 92 86 12 46 16', 'M86 118C104 84 128 4 142 8C152 16 120 58 108 68M88 60L132 52M132 118C150 84 174 4 188 8C198 16 166 58 154 68M136 58L184 48'] }
-  $$('.split img').forEach((img, i) => { delete img.dataset.full; img.src = 'assets/side-' + (i ? 'max' : 'helmet') + '.webp' })
+  $$('.split img').forEach((img, i) => { delete img.dataset.full; 
+    // Several sizes, each sharpened for its own size, so the browser never has to shrink one far
+    const name = i ? 'max' : 'helmet', widths = i ? [374, 481, 601, 735, 869, 1100] : [473, 608, 759, 928, 1097, 1400], ratio = i ? .6683 : .8439
+    img.sizes = `(max-width:760px) ${(78 * ratio).toFixed(1)}vw, calc(min(84svh, 50vw) * ${ratio})`
+    img.srcset = widths.map(w => `assets/side-${name}-${w}.webp ${w}w`).join(', ')
+    img.src = `assets/side-${name}-${widths[3]}.webp`
+  })
   const arrow = '<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3H13V11"/></svg>'
   $$('.split .btn').forEach(b => { b.innerHTML = arrow })
   $$('.split h2').forEach((h, i) => h.append(make(`<svg class="scrawl" viewBox="0 0 200 120" aria-hidden="true">${ink[i ? 'off' : 'on'].map(d => `<path pathLength="1" d="${d}"/>`).join('')}</svg>`)))
