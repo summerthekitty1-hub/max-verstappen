@@ -298,7 +298,8 @@
   .v2 .btn:hover .arrow,.v2 .split a:hover .arrow{transform:translate(2px,-2px) rotate(8deg) scale(1.15)}
   .v2 .split .btn{width:var(--size);padding:0;font-size:22px}.v2 .split .btn .arrow{margin:0}
   /* Loading screen */
-  .v2load{position:fixed;inset:0;z-index:99;background:var(--hot);display:grid;place-items:center;clip-path:inset(0 0 0 0);animation:v2lift .75s cubic-bezier(.7,0,.2,1) 1.25s forwards}
+  .v2load{position:fixed;inset:0;z-index:99;background:var(--hot);display:grid;place-items:center;clip-path:inset(0 0 0 0)}
+  .v2load.go{animation:v2lift .75s cubic-bezier(.7,0,.2,1) forwards}
   .v2load svg{width:clamp(54px,4.6vw,84px);overflow:visible}
   .v2load path{fill:var(--ink);animation:v2build .8s cubic-bezier(.2,.8,.2,1) both}
   .v2load small{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:10px}
@@ -431,7 +432,13 @@
   if (!still && !document.hidden) {
     const load = make('<div class="v2load" aria-hidden="true"><svg viewBox="0 0 120 58"><path d="M0 0H26L60 34L94 0H120L60 58Z"/><path style="animation-delay:.14s" d="M0 56L22 34L36 47L28 56Z"/><path style="animation-delay:.26s" d="M120 56L98 34L84 47L92 56Z"/></svg><small>Loading Max</small></div>')
     document.body.append(load)
-    setTimeout(() => load.remove(), 2300)
+    // Lift once the logo has built and the portrait is ready, or after five seconds at most
+    const portrait = $('.portrait'), pause = ms => new Promise(r => setTimeout(r, ms))
+    const ready = portrait ? portrait.decode().catch(() => {}) : 0
+    Promise.race([Promise.all([ready, pause(1250)]), pause(5000)]).then(() => {
+      load.classList.add('go')
+      setTimeout(() => load.remove(), 900)
+    })
   }
 
   // Statement: every word is revealed as it scrolls into view
@@ -657,6 +664,7 @@
     ready.src = result.url
     try { await ready.decode() } catch (e) { return }
     if (source(img) !== original) return // the carousel moved on meanwhile
+    img.decoding = 'sync' // swap without a blank frame
     img.dataset.full = original
     img.src = result.url
   }
@@ -700,7 +708,7 @@
   let timer
   const later = ms => { clearTimeout(timer); timer = setTimeout(plan, ms) }
   photos().forEach(img => {
-    img.decoding = 'async'
+    if (!img.classList.contains('portrait')) img.decoding = 'async'
     // Some photos have no size until they load further down the page
     img.addEventListener('load', () => { if (!done.has(source(img))) later(200) })
   })
