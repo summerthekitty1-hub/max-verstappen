@@ -252,7 +252,7 @@ function startMotion(){
    if(window.smoothSite)window.smoothSite.resize()
    cover.style.transform='none'
    const shape=portrait.getBoundingClientRect()
-   Object.assign(measured,{h,w,side:shape.height*.693,eye:shape.top-stage.getBoundingClientRect().top+shape.height*.272,travel:hero.offsetHeight-h,delta:strip.scrollWidth-w})
+   Object.assign(measured,{h,w,side:shape.height*.76,eye:shape.top-stage.getBoundingClientRect().top+shape.height*.352,travel:hero.offsetHeight-h,delta:strip.scrollWidth-w})
    fitBrush(w,h,measured.side,measured.eye)
    oldProgress=-1
    update()
