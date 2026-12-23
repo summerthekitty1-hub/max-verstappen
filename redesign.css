@@ -156,6 +156,6 @@ html:has(.v2){overflow-x:clip}
 .v2 .bigsign{filter:none}
 .v2 #wire,.v2 #paint,.v2 #wake,.v2 .terrain{contain:strict}
 /* Straight-on portrait: centred on his head, cropped just above the bottom of the photo */
-.portrait{height:113%;top:-1%;transform:translateX(-51.7%)}
+.portrait{height:113%;top:1.5%;transform:translateX(-51.7%)}
 @media(max-aspect-ratio:1/1){.portrait{height:min(100%,128vw);top:auto;bottom:-6%}}
 @media(max-aspect-ratio:3/4){.portrait{height:min(84%,175vw);bottom:-5%}}
