@@ -53,8 +53,9 @@ const Shell = (function () {
     return panel
   }
   function shape(panel) {
-    const w = panel.clientWidth, h = panel.clientHeight, r = 14, top = 26, c = w / 2, a = Math.min(130, w * .16), f = 26, m = Math.min(235, Math.max(w * .3, 156))
-    panel.style.clipPath = `path("M${r} ${top}H${c - a - 34}Q${c - a - 18} ${top} ${c - a - 6} ${top - 11}L${c - a + 4} ${10}Q${c - a + 14} 0 ${c - a + 28} 0H${c + a - 28}Q${c + a - 14} 0 ${c + a - 4} 10L${c + a + 6} ${top - 11}Q${c + a + 18} ${top} ${c + a + 34} ${top}H${w - r}Q${w} ${top} ${w} ${top + r}V${h - f - r}Q${w} ${h - f} ${w - r} ${h - f}H${w - m}Q${w - m - 14} ${h - f} ${w - m - 22} ${h - f + 9}L${w - m - 30} ${h - 9}Q${w - m - 38} ${h} ${w - m - 52} ${h}H${m + 52}Q${m + 38} ${h} ${m + 30} ${h - 9}L${m + 22} ${h - f + 9}Q${m + 14} ${h - f} ${m} ${h - f}H${r}Q0 ${h - f} 0 ${h - f - r}V${top + r}Q0 ${top} ${r} ${top}Z")`
+    const w = panel.clientWidth, h = panel.clientHeight, r = 14, top = 26, c = w / 2, a = Math.min(130, w * .16), f = 26, m = Math.min(235, w * .3)
+    const tab = w < 560 ? '' : `H${w - m}Q${w - m - 14} ${h - f} ${w - m - 22} ${h - f + 9}L${w - m - 30} ${h - 9}Q${w - m - 38} ${h} ${w - m - 52} ${h}H${m + 52}Q${m + 38} ${h} ${m + 30} ${h - 9}L${m + 22} ${h - f + 9}Q${m + 14} ${h - f} ${m} ${h - f}` // phones have no room for the lower tab
+    panel.style.clipPath = `path("M${r} ${top}H${c - a - 34}Q${c - a - 18} ${top} ${c - a - 6} ${top - 11}L${c - a + 4} ${10}Q${c - a + 14} 0 ${c - a + 28} 0H${c + a - 28}Q${c + a - 14} 0 ${c + a - 4} 10L${c + a + 6} ${top - 11}Q${c + a + 18} ${top} ${c + a + 34} ${top}H${w - r}Q${w} ${top} ${w} ${top + r}V${h - f - r}Q${w} ${h - f} ${w - r} ${h - f}${tab}H${r}Q0 ${h - f} 0 ${h - f - r}V${top + r}Q0 ${top} ${r} ${top}Z")`
   }
   return { still, make, arrow, socials, loader, transitions, footer, shape }
 })()
