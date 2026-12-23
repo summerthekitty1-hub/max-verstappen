@@ -312,7 +312,7 @@
   $$('.split img').forEach((img, i) => { delete img.dataset.full; 
     // Several sizes, each sharpened for its own size, so the browser never has to shrink one far
     const name = i ? 'max' : 'helmet', widths = i ? [374, 481, 601, 735, 869, 1100] : [473, 608, 759, 928, 1097, 1400], ratio = i ? .6683 : .8439
-    img.sizes = `(max-width:760px) ${(78 * ratio).toFixed(1)}vw, calc(min(84svh, 50vw) * ${ratio})`
+    img.sizes = `(max-width:760px) calc(min(78vw, 330px) * ${ratio}), calc(min(84svh, 50vw) * ${ratio})`
     img.srcset = widths.map(w => `assets/side-${name}-${w}.webp ${w}w`).join(', ')
     img.src = `assets/side-${name}-${widths[3]}.webp`
   })

@@ -146,7 +146,7 @@ html:has(.v2){overflow-x:clip}
  .v2 #shop>div.pitch{position:static;translate:none;width:auto;order:-1}.v2 #shop h2{font-size:19vw}
  .v2 #shop .piece{position:static;translate:none;width:100%;height:92vw}.v2 #shop .crowd,.v2 #shop .lid{display:none}.v2 #shop .cap{height:60vw}
  .v2 .partners{padding:90px 0 70px}.v2 .partners .big{width:100vw}.v2 .partners .marquee{flex-direction:row;margin-top:70px!important}.v2 .marquee a{margin-right:44px}.v2 .marquee img{width:60px}
- .v2 .split img,.v2 .split a+a img{height:78vw;bottom:-14vw;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}.v2 .split a:first-of-type img{left:-32vw}.v2 .split a+a img{right:-24vw}.v2 .fan h2{font-size:14vw}.v2 .deck{width:34vw}
+ .v2 .split img,.v2 .split a+a img{--s:min(78vw,330px);height:var(--s);bottom:calc(var(--s)*-.18);-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}.v2 .split a:first-of-type img{left:calc(var(--s)*-.41)}.v2 .split a+a img{right:calc(var(--s)*-.31)}.v2 .fan h2{font-size:14vw}.v2 .deck{width:34vw}
  .v2 footer .panel{height:max(720px,92svh)}.v2 footer .line{font-size:13vw;top:9%}.v2 footer .line .v2sign{width:46vw}
  .v2 footer .col{margin:0 0 0 7vw;align-self:start;margin-top:270px}.v2 footer .col+.col{margin:270px 7vw 0 0}.v2 footer .driver{height:45%}
 }
