@@ -13,7 +13,7 @@
     { year: 2023, name: 'Unbeatable', text: 'Ten wins in a row and only three races lost all year. No driver has ever won more in a season.', stat: 19, unit: 'wins from 22 races', photo: 'time-2023.webp', at: '62% 50%', title: 1 },
     { year: 2024, name: 'Four straight', text: 'From 17th to first in the rain in São Paulo. Three weeks later he is champion again in Las Vegas.', stat: 9, unit: 'wins', photo: 'time-2024.webp', at: '42% 45%', title: 1 },
     { year: 2025, name: 'So close', text: 'He wins the last race and still misses a fifth title by the smallest of gaps to Lando Norris.', stat: 2, unit: 'points short', photo: 'studio.webp', at: '50% 22%' },
-    { year: 2026, name: 'Number 3', text: 'A new number on the car and a win to end the season in Abu Dhabi, his sixth there and the 76th of his career.', stat: 76, unit: 'career wins', photo: 'victory.webp', at: '55% 50%' }
+    { year: 2026, name: 'Number 3', text: 'A new number on the car and a win to end the season in Abu Dhabi, his sixth there and the 76th of his career.', stat: 76, unit: 'career wins', photo: 'time-2026.webp', at: '58% 50%' }
   ]
   // Every letter in its own box so it can roll up on its own
   const letters = t => `<span class="sr">${t}</span><span aria-hidden="true">${String(t).split(' ').map(w => `<span class="wd">${[...w].map(l => `<i style="--n:${n++}">${l}</i>`).join('')}</span>`).join(' ')}</span>`
