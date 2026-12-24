@@ -3,21 +3,33 @@
 .cview{position:sticky;top:0;height:100svh;overflow:hidden}
 .cview canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cworld{position:absolute;inset:0;will-change:transform}
-.cstop{position:absolute;width:100vw;height:100svh;padding:0 var(--gap);--q:0}
+.cstop{position:absolute;width:100vw;height:100svh;padding:0 var(--gap)}
 .cstop .yr{position:absolute;left:calc(var(--gap) - .5vw);top:13svh;font:800 min(25vw,49svh)/.76 Mona;font-stretch:76%;letter-spacing:-.055em}
 .cstop.title .yr{color:var(--hot)}
 .cstop h3{position:absolute;left:var(--gap);top:calc(13svh + min(21.5vw,42svh));margin:0;font:400 min(4.7vw,8.6svh)/.95 Display,serif;letter-spacing:-.045em;text-transform:uppercase}
 .cstop p{position:absolute;left:var(--gap);top:calc(15.5svh + min(26vw,51svh));width:31vw;font:500 clamp(15px,1.22vw,23px)/1.34 Mona;letter-spacing:-.012em;margin:0}
 .cstop .big{position:absolute;left:36vw;top:calc(15.5svh + min(26vw,51svh));width:15vw;font:700 clamp(12px,.95vw,18px)/1.15 Mona}
 .cstop .big b{display:block;font:800 min(5vw,10svh)/.85 Mona;font-stretch:76%;letter-spacing:-.045em;margin-bottom:8px}
-.cstop figure{position:absolute;margin:0;right:var(--gap);top:13svh;width:43vw;height:60svh;overflow:hidden;border-radius:10px;background:#1a1d23;clip-path:inset(calc((1 - var(--q))*46%) calc((1 - var(--q))*30%) round 10px)}
-.cstop figure img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 40%);scale:calc(1.22 - .22*var(--q))}
-.cstop figure.soon{display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;border:1px solid #ffffff38;background:none;clip-path:none;opacity:var(--q)}
-.cstop .soon svg{width:min(26vw,40svh);fill:none;stroke:var(--hot);stroke-width:2;stroke-linejoin:round}
+/* Everything waits out of sight until the car gets there (.on), then rolls in one after the other */
+.cstop i{font-style:normal;display:inline-block}.cstop .wd{display:inline-block;white-space:nowrap}
+.cstop .yr,.cstop h3{clip-path:inset(-4% -6% -3% -3%)}
+.cstop .yr i,.cstop h3 i{transform:translateY(112%);transition:transform .45s cubic-bezier(.6,0,.8,.3)}
+.cstop.on .yr i{transform:none;transition:transform .95s cubic-bezier(.16,1,.3,1) calc(var(--n)*70ms)}
+.cstop.on h3 i{transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1) calc(180ms + var(--n)*20ms)}
+.cstop p i,.cstop .big{opacity:0;translate:0 14px;transition:opacity .25s,translate .25s}
+.cstop.on p i{opacity:1;translate:0 0;transition:opacity .5s calc(320ms + var(--n)*16ms),translate .7s cubic-bezier(.16,1,.3,1) calc(320ms + var(--n)*16ms)}
+.cstop.on .big{opacity:1;translate:0 0;transition:opacity .5s .4s,translate .7s cubic-bezier(.16,1,.3,1) .4s}
+.cstop figure{position:absolute;margin:0;right:var(--gap);top:13svh;width:43vw;height:60svh;overflow:hidden;border-radius:10px;clip-path:polygon(118% 0,118% 0,100% 100%,100% 100%);transition:clip-path .5s cubic-bezier(.6,0,.8,.3)}
+.cstop figure img{position:absolute;left:-7%;top:0;width:114%;max-width:none;height:100%;object-fit:cover;object-position:var(--at,50% 40%);translate:var(--drift,0) 0;scale:1.22;transition:scale .6s}
+.cstop figure:after{content:"";position:absolute;inset:0 -20%;background:var(--hot);transform:none}
+.cstop.on figure{clip-path:polygon(0 0,118% 0,100% 100%,-18% 100%);transition:clip-path .95s cubic-bezier(.7,0,.15,1) .08s}
+.cstop.on figure img{scale:1;transition:scale 2.2s cubic-bezier(.16,1,.3,1) .3s}
+.cstop.on figure:after{transform:translateX(-102%) skewX(-12deg);transition:transform .85s cubic-bezier(.7,0,.15,1) .42s}
 .cyears{position:absolute;left:50%;translate:-50% 0;bottom:1.6svh;display:flex;justify-content:center;gap:2px;background:#0e1013;border-radius:12px;padding:0 6px}
 .cyears button{all:unset;cursor:pointer;padding:13px min(1.1vw,16px);font:800 clamp(15px,1.25vw,22px)/1 Mona;font-stretch:76%;opacity:.5;transition:opacity .25s,color .25s}
 .cyears button:hover{opacity:1}.cyears button:focus-visible{outline:2px solid var(--hot);border-radius:6px}
 .cyears button[aria-current]{opacity:1;color:var(--hot)}
+.cyears span{position:absolute;left:-13px;bottom:4px;width:26px;height:3px;border-radius:2px;background:var(--hot)}
 .sub .chead{padding:6vw var(--gap) 5vw}
 @media(max-width:760px){
  .cstop figure{left:var(--gap);width:auto;height:33svh;top:88px}
@@ -28,4 +40,4 @@
  .cyears{bottom:4px;gap:0;justify-content:space-between;width:calc(100vw - 16px)}.cyears button{padding:15px 3px;font-size:14px}
 }
 /* No motion: a plain list, one moment after another */
-.career.flat{height:auto}.flat .cview{position:static;height:auto}.flat .cworld{position:static;transform:none!important}.flat .cstop{position:relative;left:auto!important;top:auto!important;--q:1}.flat canvas,.flat .cyears{display:none}
+.career.flat{height:auto}.flat .cview{position:static;height:auto}.flat .cworld{position:static;transform:none!important}.flat .cstop{position:relative;left:auto!important;top:auto!important}.flat .cstop :is(i,.big){transform:none;opacity:1;translate:none}.flat .cstop figure{clip-path:none}.flat .cstop figure:after{display:none}.flat .cstop figure img{scale:1}.flat canvas,.flat .cyears{display:none}
