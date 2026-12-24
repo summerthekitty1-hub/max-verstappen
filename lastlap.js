@@ -414,9 +414,10 @@
     }
 
     // ---- Run
-    let W = 0, H = 0, sharp = Math.min(devicePixelRatio, phone ? 1.3 : 1.5), P = -1, live = false, busy = false, then = 0, slow = 0, spin = 0, lastM = null, lite = false, idle = 0, pace = 0, brake = 0
+    const FULL = Math.min(devicePixelRatio, phone ? 1.3 : 1.5)
+    let W = 0, H = 0, sharp = FULL, woke = 0, easy = 0, drops = 0, P = -1, live = false, busy = false, then = 0, slow = 0, spin = 0, lastM = null, lite = false, idle = 0, pace = 0, brake = 0
     function size2() { W = view.clientWidth; H = view.clientHeight; wide = W > H; gl.setPixelRatio(sharp); gl.setSize(W, H, false); cam.aspect = W / H; high.value = H * sharp; lens(Math.round(W * sharp), Math.round(H * sharp)); wake() }
-    function wake() { if (live && !busy) { busy = true; then = performance.now(); requestAnimationFrame(tick) } }
+    function wake() { if (live && !busy) { busy = true; then = woke = performance.now(); requestAnimationFrame(tick) } }
     const progress = () => { const r = root.getBoundingClientRect(); return clamp(-r.top / (r.height - H)) }
     function tick(now) {
       if (!live) { busy = false; return }
@@ -424,7 +425,12 @@
       const goal = progress(); P = P < 0 || Math.abs(goal - P) > .25 ? goal : P + (goal - P) * (1 - Math.exp(-dt * 7))
       paintAt(P, dt)
       // Keep it smooth on weaker graphics cards
-      slow = dt > .024 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && sharp > .75) { sharp *= .82; slow = 0; size2() } else if (slow > 45 && !lite) { lite = true; slow = 0 }
+      // Loading hiccups do not count, and the sharpness comes back once it runs well again
+      if (now - woke > 2500 && !document.hidden) {
+        slow = dt > .024 ? slow + 1 : Math.max(0, slow - 1); easy = dt < .0185 ? easy + 1 : 0
+        if (slow > 60) { slow = easy = 0; if (sharp > .75) { sharp *= .82; drops++; size2() } else lite = true }
+        else if (easy > 150 && sharp < FULL && drops < 6) { easy = 0; sharp = Math.min(FULL, sharp / .82); size2() }
+      }
       requestAnimationFrame(tick)
     }
     function paintAt(whole, dt = 0) {
