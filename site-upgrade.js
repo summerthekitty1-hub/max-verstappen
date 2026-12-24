@@ -302,7 +302,7 @@
     group('hero-shot', note('First Grand Prix at 17.<br>First win at 18.', 1), photo('victory', 'Abu Dhabi GP, 2026', 'min(43vw,76svh)', '58svh', '50% 50%')),
     group('duo flip', photo('delft', 'Delft blue, 2026', '15vw', '24svh', '45% 50%', 1), photo('lion', 'Ready for the grid', '21vw', '35svh', '60% 50%')),
     group('duo', photo('conversation', 'Max and GP', '16vw', '25svh', '60% 50%', 1), photo('overhead', 'Yas Marina, 2026', '19vw', '40svh', '24% 50%')),
-    group('hero-shot', photo('fans', 'The Orange Army', 'min(44vw,78svh)', '60svh', '50% 50%'), note('<b>19</b> wins from 23 races in 2023. Whole grandstands turned orange.')),
+    group('hero-shot', photo('fans', 'The Orange Army', 'min(44vw,78svh)', '60svh', '50% 50%'), note('<b>19</b> wins from 22 races in 2023. Whole grandstands turned orange.')),
     group('duo flip', photo('garage', 'In the garage', '16vw', '25svh', '50% 40%', 1), photo('studio', 'Season portrait', '17vw', '34svh', '50% 25%')),
     group('hero-shot last', photo('gt', 'Endurance racing', 'min(46vw,80svh)', '62svh', '50% 60%'), note('When the Grand Prix weekend is over, he goes racing somewhere else.')))
   const journal = $('.journal')

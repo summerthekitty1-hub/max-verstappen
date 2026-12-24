@@ -1,0 +1,31 @@
+/* Career timeline on the On track page: a road through the years that you drive by scrolling */
+.sub .career{overflow:clip;isolation:isolate;height:calc(var(--stops,10)*82svh + 18svh)}
+.cview{position:sticky;top:0;height:100svh;overflow:hidden}
+.cview canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cworld{position:absolute;inset:0;will-change:transform}
+.cstop{position:absolute;width:100vw;height:100svh;padding:0 var(--gap);--q:0}
+.cstop .yr{position:absolute;left:calc(var(--gap) - .5vw);top:13svh;font:800 min(25vw,49svh)/.76 Mona;font-stretch:76%;letter-spacing:-.055em}
+.cstop.title .yr{color:var(--hot)}
+.cstop h3{position:absolute;left:var(--gap);top:calc(13svh + min(21.5vw,42svh));margin:0;font:400 min(4.7vw,8.6svh)/.95 Display,serif;letter-spacing:-.045em;text-transform:uppercase}
+.cstop p{position:absolute;left:var(--gap);top:calc(15.5svh + min(26vw,51svh));width:31vw;font:500 clamp(15px,1.22vw,23px)/1.34 Mona;letter-spacing:-.012em;margin:0}
+.cstop .big{position:absolute;left:36vw;top:calc(15.5svh + min(26vw,51svh));width:15vw;font:700 clamp(12px,.95vw,18px)/1.15 Mona}
+.cstop .big b{display:block;font:800 min(5vw,10svh)/.85 Mona;font-stretch:76%;letter-spacing:-.045em;margin-bottom:8px}
+.cstop figure{position:absolute;margin:0;right:var(--gap);top:13svh;width:43vw;height:60svh;overflow:hidden;border-radius:10px;background:#1a1d23;clip-path:inset(calc((1 - var(--q))*46%) calc((1 - var(--q))*30%) round 10px)}
+.cstop figure img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 40%);scale:calc(1.22 - .22*var(--q))}
+.cstop figure.soon{display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;border:1px solid #ffffff38;background:none;clip-path:none;opacity:var(--q)}
+.cstop .soon svg{width:min(26vw,40svh);fill:none;stroke:var(--hot);stroke-width:2;stroke-linejoin:round}
+.cyears{position:absolute;left:50%;translate:-50% 0;bottom:1.6svh;display:flex;justify-content:center;gap:2px;background:#0e1013;border-radius:12px;padding:0 6px}
+.cyears button{all:unset;cursor:pointer;padding:13px min(1.1vw,16px);font:800 clamp(15px,1.25vw,22px)/1 Mona;font-stretch:76%;opacity:.5;transition:opacity .25s,color .25s}
+.cyears button:hover{opacity:1}.cyears button:focus-visible{outline:2px solid var(--hot);border-radius:6px}
+.cyears button[aria-current]{opacity:1;color:var(--hot)}
+.sub .chead{padding:6vw var(--gap) 5vw}
+@media(max-width:760px){
+ .cstop figure{left:var(--gap);width:auto;height:33svh;top:88px}
+ .cstop .yr{top:calc(88px + 34.5svh);font-size:min(39vw,20svh)}
+ .cstop h3{top:calc(88px + 34.5svh + min(33vw,17svh));font-size:min(9.4vw,6svh)}
+ .cstop p{top:calc(88px + 34.5svh + min(33vw,17svh) + 7svh);width:auto;right:var(--gap);font-size:15px}
+ .cstop .big{left:auto;right:var(--gap);top:calc(88px + 35.5svh);width:25vw;text-align:right;font-size:12px}.cstop .big b{font-size:12vw}
+ .cyears{bottom:4px;gap:0;justify-content:space-between;width:calc(100vw - 16px)}.cyears button{padding:15px 3px;font-size:14px}
+}
+/* No motion: a plain list, one moment after another */
+.career.flat{height:auto}.flat .cview{position:static;height:auto}.flat .cworld{position:static;transform:none!important}.flat .cstop{position:relative;left:auto!important;top:auto!important;--q:1}.flat canvas,.flat .cyears{display:none}
