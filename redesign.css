@@ -120,7 +120,6 @@ html:has(.v2){overflow-x:clip}
 /* Footer */
 .v2 footer{background:var(--hot);padding:0 var(--gap) var(--gap);position:relative;color:var(--paper)}
 .v2 footer .panel{position:relative;background:var(--ink);height:max(660px,86svh);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
-.v2 footer .terrain{opacity:.2}
 .v2 footer .line{position:absolute;left:0;right:0;top:13%;text-align:center;font-size:min(6.4vw,11svh);line-height:.9;letter-spacing:-.055em;z-index:1;margin:0;font-weight:800;text-transform:uppercase}
 .v2 footer .line em{color:var(--hot)}
 .v2 footer .line .v2sign{position:absolute;width:20vw;left:50%;top:-34%;translate:-50% 0;color:var(--hot);rotate:-6deg;z-index:2}

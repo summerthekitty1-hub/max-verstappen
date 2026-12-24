@@ -1,7 +1,7 @@
 /* On track, Off track and Calendar pages */
 .sub{background:var(--paper)}
 .sub.night2{background:#0e1013;--ink:#0e1013}
-.sub .lines{position:relative;overflow:clip}
+.sub .lines{position:relative;overflow:clip;isolation:isolate}
 .sub main .terrain{height:100vh}
 .sub main>.dark{background:#0e1013;color:var(--paper)}
 .sub sup{font:800 .34em/1 Mona;color:var(--hot);vertical-align:top;position:relative;top:.22em;margin-left:.12em;text-transform:uppercase;letter-spacing:0}
