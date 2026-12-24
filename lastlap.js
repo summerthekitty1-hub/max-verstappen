@@ -22,8 +22,8 @@
    <div class="ltag" style="--c:#19d3c5;--t:#06080c" aria-hidden="true">HAM</div><div class="ltag" style="--c:#ff631e;--t:#06080c" aria-hidden="true">VER</div>
    <div class="lradio" role="status" aria-label="Team radio"><header><b>Verstappen</b><span>Team radio</span></header><div class="wave" aria-hidden="true">${'<i></i>'.repeat(38)}</div><div class="talk"></div></div>
    <div class="lnote">Car positions between the key moments are approximate.</div>`
-  // Real words from the cooldown lap, shortened (transcripts: RaceFans, Crash.net). [who, words, seconds]
-  const RADIO = [['Max', 'Oh my God, yes!', 2.6], ['GP', 'Mate, you absolutely deserve it.', 3.2], ['Max', 'I love you so much.', 2.8], ['Max', 'Can we do this for another 10, 15 years together?', 4.6], ['Max', 'Went down to the last lap. Unbelievable.', 3.8], ['GP', 'You enjoy this, mate.', 3.4]]
+  // Real words from the finish and the cooldown lap, shortened (transcripts: RaceFans, Crash.net). [who, words, seconds]
+  const RADIO = [['Horner', 'Max Verstappen, you are the world champion! The world champion!', 5], ['Max', 'Oh my God, yes!', 2.6], ['GP', 'Mate, you absolutely deserve it.', 3.2], ['Max', 'I love you so much.', 2.8], ['Max', 'Can we do this for another 10, 15 years together?', 4.6], ['Max', 'Went down to the last lap. Unbelievable.', 3.8], ['GP', 'You enjoy this, mate.', 3.4]]
   const RACE = .85 // share of the scroll before the cooldown lap
   const cards = [...view.querySelectorAll('.lbeat')]
   if (Shell.still) { root.classList.add('flat'); view.querySelector('.talk').innerHTML = RADIO.map(l => `<p class="${l[0]}"><b>${l[0]}</b>${l[1]}</p>`).join(''); return }
@@ -380,13 +380,14 @@
     // ---- Team radio on the cooldown lap
     const radio = $('.lradio'), talk = radio.querySelector('.talk'), bars = [...radio.querySelectorAll('.wave i')]; let on = -1, clock = 0
     const esc = t => t.split(' ').map((w, i) => `<i style="--n:${i}">${w}</i>`).join(' ')
-    function talkBox(cool, dt) {
-      const show = cool > .2
+    function talkBox(whole, dt) {
+      const show = whole >= RACE * .9675 // the moment he crosses the line
       radio.classList.toggle('on', show)
-      if (!show) { if (cool < .1 && on >= 0) { on = -1; clock = 0; talk.innerHTML = '' } return }
+      if (!show) { if (whole < RACE * .95 && (on >= 0 || clock)) { on = -1; clock = 0; talk.innerHTML = '' } return }
       clock += dt
-      let k = 0, t = clock - .7; while (k < RADIO.length && t > RADIO[k][2]) t -= RADIO[k++][2]
+      let k = 0, t = clock - .25; while (k < RADIO.length && t > RADIO[k][2]) t -= RADIO[k++][2]
       if (t >= 0 && k !== on && k < RADIO.length) { on = k; const [who, words] = RADIO[k], p = document.createElement('p'); p.className = who; p.innerHTML = `<b>${who}</b><span>${esc(words)}</span>`; talk.append(p); while (talk.children.length > 2) talk.firstChild.remove(); radio.dataset.who = who }
+      radio.classList.toggle('done', k >= RADIO.length)
       const loud = k < RADIO.length && t > 0 && t < RADIO[k][2] - .7 ? 1 : 0
       bars.forEach((b, i) => { const v = .1 + loud * Math.abs(Math.sin(time.value * (7 + i % 5) + i * 1.7) * Math.sin(time.value * 3.1 + i * .4)) * (1 - Math.abs(i / 37 - .5) * 1.2); b.style.transform = `scaleY(${Math.max(.07, v).toFixed(3)})` })
     }
@@ -456,7 +457,7 @@
       const big = mix(wide ? 7 : 9, 1, smooth(.03, .115, p)); max.g.scale.setScalar(big); ham.g.scale.setScalar(big); sun.castShadow = big < 1.05 && !lite
       const chase = smooth(.12, .16, p) * (1 - smooth(.365, .385, p)) + smooth(.545, .57, p) * (1 - smooth(.645, .665, p)) + smooth(.74, .76, p) * (1 - smooth(.905, .925, p))
       shoot(.16 * chase * smooth(.05, .6, quick) + (cool > 0 ? 0 : .012 * chase))
-      talkBox(cool, dt)
+      talkBox(whole, dt)
       cards.forEach((c, i) => c.classList.toggle('on', p >= beats[i][0] && p < beats[i][1] && cool < .1))
       const hud = p > .115 && p < .955; tower.classList.toggle('on', hud); map.classList.toggle('on', hud); note.style.opacity = p < .955 && p > .1 ? '' : 0
       order(p); label(tags[1], max, p > .02 && p < .93)
