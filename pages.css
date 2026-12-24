@@ -107,7 +107,7 @@
 
 /* Big photo and closing block */
 .fullshot{height:100svh;overflow:clip;position:relative;z-index:2}
-.fullshot img{width:100%;height:118%;object-fit:cover;translate:0 calc(var(--p,0)*-9%)}
+.fullshot img{width:100%;height:118%;object-fit:cover;object-position:33% 50%;translate:0 calc(var(--p,0)*-9%)}
 .sub .more{text-align:center;padding:16svh 20px}
 .more .wreath{color:var(--hot)}
 .more p{font:400 clamp(24px,2.4vw,48px)/1.08 Display,serif;letter-spacing:-.02em;max-width:15em;margin:24px auto 26px}

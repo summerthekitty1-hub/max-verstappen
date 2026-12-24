@@ -324,6 +324,7 @@ function startMotion(){
     const z=ease(range((h*.62-r.top)/h,0,.99))
     roadPic.style.clipPath='inset('+(28*(1-z))+'% '+(34*(1-z))+'% round '+(24*(1-z))+'px)'
     roadPic.style.transform='scale('+(1+.11*z)+')'
+    road.style.setProperty('--shade',range(z,.9,1))
     roadLogo.style.transform='scale('+(1.3-z*.65)+')'
   }
   const bounds=gallery.getBoundingClientRect()

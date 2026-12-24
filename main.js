@@ -29,8 +29,10 @@ burger.onclick=()=>openMenu(menu.hidden)
 document.addEventListener('keydown',e=>{
  if(!menu.hidden && e.key==='Escape'){openMenu(false);burger.focus()}
 })
+// The big car photo is dark too, once it has grown to fill the screen
+function onPhoto(){const r=$('.road')?.getBoundingClientRect();return !!r&&r.top<-innerHeight*.12&&r.bottom>44}
 function theme(){
- const dark=document.body.classList.contains("night")||$$('.dark').some(el=>{const rect=el.getBoundingClientRect();return rect.top<44&&rect.bottom>44})
+ const dark=document.body.classList.contains("night")||$$('.dark').some(el=>{const rect=el.getBoundingClientRect();return rect.top<44&&rect.bottom>44})||onPhoto()
  document.body.classList.toggle('inverse',dark)
  $('.menuLinks nav a').classList.toggle('current',scrollY<innerHeight*.6)
 }
@@ -56,7 +58,7 @@ function articles(key){
 const credits=`<div class="credits">
 <p>This independent fan project is unaffiliated with Max Verstappen, his team and Formula 1. The design is inspired by ${ext('https://landonorris.com/','Lando Norris’s website by OFF+BRAND')}.</p>
 <p>Portrait, calendar and race photography from ${ext(official+'/en/drivers/max-verstappen','Formula 1')}, ${ext('https://www.redbullracing.com/','Red Bull Racing')} and ${ext('https://www.verstappen.com/','Verstappen.com')}. Opening portrait found through ${ext('https://wallpapercg.com/max-verstappen-wallpapers','WallpaperCG')}. Side profiles on the On and Off Track section: Las Vegas 2024 by Red Bull Content Pool / Getty Images, found through ${ext('https://www.f1maximaal.nl/','F1Maximaal')}, and Suzuka 2022, found through ${ext('https://f1i.com/news/456814-max-verstappens-coronation-day-at-suzuka-in-pictures.html','F1i')}. Helmet and apparel imagery from Fanatics, Red Bull Shop, F1-Gate and the respective product photographers. The 2026 helmet view uses product photography from Fanatics. The Hall of Fame helmets are product photos from ${ext('https://www.redbullshop.com/','Red Bull Shop')}. Photos of Max wearing the helmets: Dutch GP 2026 and Japan 2025 by David Klopman, Las Vegas 2026 by Ruben Starman, Orange Lion 2026 and Brazil 2026 by Activepictures.cz, Miami 2023 by Peter van Egmond, the others by Red Bull Content Pool, all from ${ext('https://news.verstappen.com/en/gallery','Verstappen.com')}, and Las Vegas 2023 from ${ext('https://www.formula1.com/','Formula 1')}. Smooth scrolling uses ${ext('assets/lenis.txt','Lenis')}. All marks and imagery belong to their owners.</p>
-<p>Career timeline photography: karting 2013 from Vroomkart, Formula 3 2014 by Pro Shots / Arjan Broekmans, Melbourne 2015 from Formula 1, Barcelona 2016 from Motor Sport Magazine, Abu Dhabi 2021 from PlanetF1, Suzuka 2022 from Motorsport.com, Qatar 2023 from Formula 1, Las Vegas 2024 from Red Bull Content Pool, and Abu Dhabi 2026 from Getty Images / Formula 1.</p>
+<p>Verstappen Racing at the Nürburgring 2026, found through GPblog. Career timeline photography: karting 2013 from Vroomkart, Formula 3 2014 by Pro Shots / Arjan Broekmans, Melbourne 2015 from Formula 1, Barcelona 2016 from Motor Sport Magazine, Abu Dhabi 2021 from PlanetF1, Suzuka 2022 from Motorsport.com, Qatar 2023 from Formula 1, Las Vegas 2024 from Red Bull Content Pool, and Abu Dhabi 2026 from Getty Images / Formula 1.</p>
 <p>The last lap is built with three.js; its radio lines are shortened from transcripts by RaceFans, Crash.net and Formula Dream. Circuit outlines adapted from ${ext('https://github.com/bacinger/f1-circuits','F1 Circuits by Tomislav Bacinger')}. Typefaces are ${ext('assets/monasans.txt','Mona Sans')} and ${ext('assets/bodonimoda.txt','Bodoni Moda')}. ${ext('assets/circuits.txt','Circuit license')}.</p></div>`
 const sections={
  'on-track':['On','track','Red Bull Racing · Since 2016',()=>articles('on-track')],
