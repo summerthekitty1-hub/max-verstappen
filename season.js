@@ -193,3 +193,15 @@ const races = [
   "d": "M80,43 78,24 77,23 77,22 75,22 74,22 73,22 60,25 59,25 58,26 57,27 56,28 55,34 54,35 53,37 52,38 51,39 50,39 48,40 46,41 45,41 43,40 41,40 36,38 32,38 29,38 27,38 15,40 7,41 7,41 6,41 5,41 4,42 4,43 4,44 4,44 4,45 5,46 5,46 6,46 10,47 15,49 43,58 54,62 60,64 65,65 71,67 81,70 91,73 92,74 93,74 93,74 94,73 94,73 93,70 93,69 94,68 100,67 102,66 104,65 106,64 109,62 112,60 115,57 125,44 127,41 129,39 131,36 132,33 134,29 136,25 139,19 140,16 140,15 140,14 139,12 138,11 138,11 137,11 136,10 135,10 133,10 132,11 131,11 130,12 129,12 128,14 128,15 128,16 127,30 126,32 126,32 126,33 121,40 121,41 120,42 119,42 111,44 110,44 110,43 110,43 109,37 108,36 108,36 108,35 107,35 106,35 100,35 99,35 99,35 98,36 98,37 98,38 98,40 98,41 100,54 100,55 100,56 100,57 100,58 99,59 98,60 92,63 89,65 88,65 87,66 86,66 85,66 84,65 84,65 83,64 83,63 80,43Z"
  }
 ];
+
+// Max's races outside Formula 1. The outline is a simplified drawing of the road course.
+const daytona = {
+  name: 'Rolex 24', title: 'Rolex 24 <em>at Daytona</em>', city: 'Daytona', series: 'IMSA', date: '28 – 31 Jan', end: '2027-01-31', start: '2027-01-30T13:40:00-05:00',
+  url: 'https://www.imsa.com/events/2027-rolex-24-at-daytona', tickets: 'https://www.daytonainternationalspeedway.com/events/rolex24-at-daytona/',
+  facts: [['Car', 'No. 03 Mercedes-AMG GT3'], ['Sharing with', 'Dani Juncadella and Jules Gounon']],
+  d: 'M72 76L106 66C112 64 111 60 107 57L98 51C93 48 86 50 78 49L64 47C54 46 54 35 64 35C73 35 78 41 88 39L99 35C107 32 108 42 114 45C120 48 126 44 127 36C129 20 122 11 108 11L58 11C54 11 54 16 50 16L44 16C40 16 40 11 36 11C20 11 14 22 15 36C16 52 24 62 38 66Z'
+}
+// Everything he races in, in date order
+const agenda = [daytona, ...races].sort((a, b) => a.end < b.end ? -1 : 1)
+const raceLink = r => r.url.startsWith('http') ? r.url : 'https://www.formula1.com' + r.url
+const maxTickets = 'https://www.verstappen.com/tickets'

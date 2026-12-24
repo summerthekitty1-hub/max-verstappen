@@ -32,21 +32,31 @@
 
   // Race details from the calendar
   const today = new Date().toISOString().slice(0, 10)
-  let at = races.findIndex(r => r.end >= today)
-  if (at < 0) at = races.length - 1
-  const next = races[at]
+  let at = agenda.findIndex(r => r.end >= today)
+  if (at < 0) at = agenda.length - 1
+  const next = agenda[at], round = r => races.indexOf(r) + 1
   $$('[data-next]').forEach(e => { e.textContent = next.city })
-  $$('[data-round]').forEach(e => { e.textContent = at + 1 })
+  $$('[data-round]').forEach(e => { e.textContent = next.series ? '24 hours' : 'Rnd. ' + round(next) })
+  $$('[data-intro]').forEach(e => { e.textContent = next.series ? 'First up is a 24-hour race in Daytona. Then the Formula 1 season starts in Bahrain in March.' : 'Pick a circuit below or see the full list.' })
   $$('[data-when]').forEach(e => { e.textContent = `${next.name} · ${next.date}` })
   $$('[data-route]').forEach(e => { e.innerHTML = `<path d="${next.d}"/>` })
   const born = new Date(1997, 8, 30), now = new Date()
   const age = now.getFullYear() - born.getFullYear() - (now < new Date(now.getFullYear(), 8, 30) ? 1 : 0)
   $$('[data-age]').forEach(e => { e.textContent = age + ' y.o' })
 
+  // The next race, with tickets
+  const card = $('.nextrace')
+  if (card) {
+    const go = next.start && new Date(next.start), facts = [['When', next.date + ' 2027'], ...(go ? [['Starts', go.toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' your time']] : []), ...(next.facts || [['Race', 'Round ' + round(next) + ' of ' + races.length]])]
+    const link = (url, text, cls) => `<a class="btn ${cls}" href="${url}" target="_blank" rel="noopener">${text}</a>`
+    card.innerHTML = `<div><small>Next race · ${next.series || 'Formula 1'}</small><h2>${next.title || next.name + ' <em>Grand Prix</em>'}</h2><dl>${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="buy">${link(maxTickets, 'Max’s official tickets', 'hot')}${next.tickets ? link(next.tickets, next.city + ' tickets', '') : ''}</p>${next.tickets ? `<p class="fine">Max’s own ticket site sells his Formula 1 grandstands. ${next.city} sells tickets for this race itself.</p>` : ''}</div><svg viewBox="4 4 134 80" aria-hidden="true"><path d="${next.d}"/><path class="run" pathLength="1" d="${next.d}"/></svg>`
+    if (location.hash === '#next') requestAnimationFrame(() => card.scrollIntoView())
+  }
+
   // Countdown to the start of race day
   const clock = $('.clock')
   if (clock) {
-    const goal = new Date(next.end + 'T00:00:00').getTime(), two = n => String(n).padStart(2, '0')
+    const goal = new Date(next.start || next.end + 'T00:00:00').getTime(), two = n => String(n).padStart(2, '0')
     const tick = () => {
       const s = Math.max(0, Math.floor((goal - Date.now()) / 1000))
       for (const [k, v] of [['d', Math.floor(s / 86400)], ['h', Math.floor(s / 3600) % 24], ['m', Math.floor(s / 60) % 60], ['s', s % 60]]) clock.querySelector(`[data-${k}]`).textContent = two(v)
@@ -60,14 +70,14 @@
     const paths = viewer.querySelectorAll('.ctrack path'), box = viewer.querySelector('.ctrack')
     let shown = at
     const show = i => {
-      shown = (i + races.length) % races.length
-      const r = races[shown]
+      shown = (i + agenda.length) % agenda.length
+      const r = agenda[shown]
       paths.forEach(p => p.setAttribute('d', r.d))
       viewer.querySelector('.cname span').textContent = r.city
       viewer.querySelector('.cdate').textContent = r.date
-      viewer.querySelector('.cround').textContent = r.name + ' Grand Prix'
-      viewer.querySelector('.cnum').textContent = `${shown + 1}/${races.length}`
-      viewer.querySelector('.clink').href = 'https://www.formula1.com' + r.url
+      viewer.querySelector('.cround').textContent = r.series ? r.name + ' · ' + r.series : r.name + ' Grand Prix'
+      viewer.querySelector('.cnum').textContent = `${shown + 1}/${agenda.length}`
+      viewer.querySelector('.clink').href = raceLink(r)
       if (!still) box.animate([{ opacity: 0, scale: .86 }, { opacity: 1, scale: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' })
     }
     const [prev, forward] = viewer.querySelectorAll('.cnav button')
@@ -85,7 +95,7 @@
 
   // Full race list
   const list = $('.rounds2')
-  if (list) list.innerHTML = races.map((r, i) => `<a class="${r === next ? 'now' : ''}" href="https://www.formula1.com${r.url}" target="_blank" rel="noopener"><small>R${String(i + 1).padStart(2, '0')}</small><svg viewBox="0 0 144 84" aria-hidden="true"><path d="${r.d}"/></svg><b>${r.name}<span>${r.city}${r === next ? ' · Next race' : ''}</span></b><time datetime="${r.end}">${r.date}</time>${arrow}</a>`).join('')
+  if (list) list.innerHTML = agenda.map(r => `<a class="${r === next ? 'now' : ''}" href="${raceLink(r)}" target="_blank" rel="noopener"><small>${r.series || 'R' + String(round(r)).padStart(2, '0')}</small><svg viewBox="0 0 144 84" aria-hidden="true"><path d="${r.d}"/></svg><b>${r.name}<span>${r.city}${r === next ? ' · Next race' : ''}</span></b><time datetime="${r.end}">${r.date}</time>${arrow}</a>`).join('')
 
   // Statements appear word by word
   const says = $$('[data-words]').map(h => {

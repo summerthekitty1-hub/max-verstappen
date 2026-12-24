@@ -8,10 +8,12 @@ const links=[['Instagram','https://www.instagram.com/maxverstappen1/'],['YouTube
 $$('.socials').forEach(el=>el.innerHTML=links.map(([label,url])=>ext(url,label)).join(''))
 
 const today=new Date().toISOString().slice(0,10)
-const upcoming=races.find(r=>r.end>=today)
+const upcoming=agenda.find(r=>r.end>=today)
 const race=upcoming||races.at(-1)
 if(!upcoming)$('#nextLabel').textContent='Last race'
-$('#gp').textContent=race.city+' GP'
+$('#gp').textContent=race.series?race.city+' 24h':race.city+' GP'
+$('.badge').setAttribute('aria-label','Next race: '+race.name+' in '+race.city+'. Dates and tickets')
+if(race.series)$('.badge span:last-child').innerHTML='Verstappen Racing<br>No. 03'
 $('#route').innerHTML='<path d="'+race.d+'"/>'
 function schedule(){
  return '<div class="rounds">'+races.map((r,i)=>ext(official+r.url,

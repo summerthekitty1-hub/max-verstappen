@@ -168,3 +168,17 @@
  .rounds2 a{grid-template-columns:26px 54px 1fr auto;padding:9px 0}.rounds2 .arrow{display:none}.rounds2 b span{display:block;margin:5px 0 0}.rounds2 b{font-size:22px}.rounds2 time{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.onscript path{stroke-dashoffset:0}.ctrack .runner{display:none}.rise{opacity:1;translate:none}}
+
+/* Next race and tickets */
+.sub .nextrace{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center;padding:7vw var(--gap);scroll-margin-top:0}
+.nextrace h2{font:800 clamp(48px,7.4vw,180px)/.86 Mona;font-stretch:76%;text-transform:uppercase;letter-spacing:-.045em;margin:14px 0 3vw}
+.nextrace h2 em{display:block;color:var(--hot)}
+.nextrace dl{display:grid;grid-template-columns:1fr 1fr;gap:22px 3vw;margin:0 0 34px}
+.nextrace dt{font:600 14px/1.2 Mona;opacity:.7}.nextrace dd{margin:5px 0 0;font:700 clamp(18px,1.45vw,30px)/1.15 Mona;letter-spacing:-.02em}
+.nextrace .buy{display:flex;flex-wrap:wrap;gap:10px;margin:0}.nextrace .fine{font:500 14px/1.4 Mona;opacity:.75;max-width:34em;margin:16px 0 0}
+.sub .nextrace .hot{background:var(--hot);color:#0e1013}
+.nextrace svg{width:100%;overflow:visible;fill:none;stroke:var(--hot);stroke-width:2.6;stroke-linejoin:round}
+.nextrace .run{stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:.05 .95;animation:lap 6s linear infinite}
+.cmeta~.tick{left:calc(8vw + 170px)}
+@media(max-width:760px){.sub .nextrace{grid-template-columns:1fr;padding:60px 20px}.nextrace svg{order:-1}.nextrace dl{grid-template-columns:1fr 1fr}#circuit .clink{left:20px}#circuit .tick{bottom:82px}.clock{font-size:13.6vw}}
+@media(prefers-reduced-motion:reduce){.nextrace .run{animation:none;opacity:0}}

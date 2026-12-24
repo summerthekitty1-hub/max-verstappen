@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calendar — Max Verstappen · Fan Edition</title>
-<meta name="description" content="The 2027 Formula 1 calendar with a countdown to the next race and every circuit.">
+<meta name="description" content="Max Verstappen's 2027 races, from the Rolex 24 at Daytona to every Formula 1 round, with tickets and a countdown.">
 <link rel="icon" href="assets/mv.svg">
-<link rel="stylesheet" href="style.css?v=31">
-<link rel="stylesheet" href="motion.css?v=31">
-<link rel="stylesheet" href="redesign.css?v=31">
-<link rel="stylesheet" href="pages.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="motion.css?v=32">
+<link rel="stylesheet" href="redesign.css?v=32">
+<link rel="stylesheet" href="pages.css?v=32">
 <script defer src="assets/lenis.min.js"></script>
-<script defer src="flow.js?v=31"></script>
-<script defer src="season.js?v=31"></script>
-<script defer src="shell.js?v=31"></script>
-<script defer src="pages.js?v=31"></script>
+<script defer src="flow.js?v=32"></script>
+<script defer src="season.js?v=32"></script>
+<script defer src="shell.js?v=32"></script>
+<script defer src="pages.js?v=32"></script>
 </head>
 <body class="v2 sub night2" data-label="Calendar">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -48,19 +48,21 @@
 </div>
 <main>
 <section class="calhead dark lines"><h1>Upcoming <em>2027 calendar</em></h1>
- <div class="calrow"><p>The next Formula 1 season starts in Bahrain. Pick a circuit below or see the full list.</p><div><small>2026 standing</small><b>2<sup>nd</sup></b></div><div><small>Next round</small><b data-round></b></div><a class="btn" href="#circuit">Track viewer</a><a class="btn" href="#list">Calendar list</a></div></section>
+ <div class="calrow"><p data-intro></p><div><small>2026 standing</small><b>2<sup>nd</sup></b></div><div><small>Next race</small><b data-next></b></div><a class="btn" href="#circuit">Tracks</a><a class="btn" href="#list">Calendar list</a></div></section>
+<section class="nextrace dark lines" id="next" aria-label="Next race"></section>
 <section class="circuit dark lines" id="circuit" aria-label="Circuit viewer">
  <div class="cframe"><svg class="cedge" aria-hidden="true"><path/></svg>
   <div class="cname"><span></span></div>
   <div class="cmeta"><small>When</small><b class="cdate"></b><small class="cround"></small></div>
-  <div class="cmeta right"><small>Round</small><b class="cnum"></b></div>
+  <div class="cmeta right"><small>Race</small><b class="cnum"></b></div>
   <div class="ctrack"><svg viewBox="-8 -8 160 100" aria-hidden="true"><path class="deep"/><path class="deep two"/><path class="glow"/><path class="edge"/></svg><svg class="light" viewBox="-8 -8 160 100" aria-hidden="true"><path class="runner" pathLength="1"/></svg></div>
   <a class="btn clink" target="_blank" rel="noopener">Race details</a>
+  <a class="btn clink tick" href="https://www.verstappen.com/tickets" target="_blank" rel="noopener">Official tickets</a>
   <div class="cnav"><button class="btn" aria-label="Previous circuit">‹</button><button class="btn" aria-label="Next circuit">›</button></div>
  </div>
 </section>
 <section class="count dark lines"><svg class="wreath" aria-hidden="true"><use href="#champ"/></svg><small>Until race day in <span data-next></span></small><div class="clock" role="timer" aria-live="off"><b data-d>00</b><i>D</i> <b data-h>00</b><i>H</i> <b data-m>00</b><i>M</i> <b data-s>00</b><i>S</i></div></section>
-<section class="list dark" id="list"><div class="headrow"><h2>Full <em>schedule</em></h2><p>Every round of the season. Dates can change, so check Formula 1’s site before you book anything.</p></div><div class="rounds2"></div></section>
+<section class="list dark" id="list"><div class="headrow"><h2>Full <em>schedule</em></h2><p>Daytona plus every Formula 1 round. Dates can change, so check the official site before you book anything.</p></div><div class="rounds2"></div></section>
 </main>
 <footer class="dark"></footer>
 </body>
