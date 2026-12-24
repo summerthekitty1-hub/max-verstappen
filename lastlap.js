@@ -110,8 +110,8 @@
       float turn=smoothstep(.05,.12,abs(k));float blue=turn*step(o,24.);float s=step(.5,fract((v.x+o*1.4)/16.));
       c=mix(c,mix(vec3(.05,.15,.36),vec3(.08,.27,.52),s)*(.88+.2*n(w.xz*.7)),blue*.85);c*=.6+l*1.1;gl_FragColor=fog(c*smoothstep(46.,14.,o)+vec3(.15,.147,.145)*(1.-smoothstep(46.,14.,o)),smoothstep(46.,32.,o));`, { transparent: true, lift: 1 })
     flat(strip(-HALF, HALF, 0, 0), `float o=abs(v.y),l=lamp();float g=n(vec2(v.x*1.5,v.y*2.6))*.5+n(vec2(v.x*.25,v.y*.7))*.5;
-      float grit=h(floor(vec2(v.x*7.,v.y*14.)))*smoothstep(34.,6.,d);
-      vec3 c=mix(vec3(.17,.178,.195),vec3(.245,.25,.265),g)*(.93+grit*.16);
+      float grit=n(vec2(v.x*9.,v.y*17.))*n(vec2(v.x*23.+5.,v.y*41.))*1.6*smoothstep(30.,5.,d);
+      vec3 c=mix(vec3(.17,.178,.195),vec3(.245,.25,.265),g)*(.94+grit*.15);
       c*=1.-.06*step(.985,fract(v.x/61.))-.05*smoothstep(.04,.0,abs(v.y+.1))*step(.4,n(vec2(v.x*.01,3.))); // joins in the surface
       float line=v.y+k*14.;c*=1.-.36*exp(-pow(line/2.1,2.)); // rubber on the racing line
       float marks=0.;for(int i=0;i<4;i++){float fi=float(i),q=(fi-1.5)*1.9+sin(v.x*.011+fi*2.)*1.3;marks+=smoothstep(.2,.09,min(abs(v.y-q-.85),abs(v.y-q+.85)))*smoothstep(.56,.74,n(vec2(v.x*.013+fi*7.,fi)));}
@@ -415,7 +415,7 @@
 
     // ---- Run
     const FULL = Math.min(devicePixelRatio, phone ? 1.3 : 1.5)
-    let W = 0, H = 0, sharp = FULL, woke = 0, easy = 0, drops = 0, P = -1, live = false, busy = false, then = 0, slow = 0, spin = 0, lastM = null, lite = false, idle = 0, pace = 0, brake = 0
+    let W = 0, H = 0, sharp = FULL, woke = 0, mean = .012, count = 0, trial = 0, settled = false, P = -1, live = false, busy = false, then = 0, spin = 0, lastM = null, lite = false, idle = 0, pace = 0, brake = 0
     function size2() { W = view.clientWidth; H = view.clientHeight; wide = W > H; gl.setPixelRatio(sharp); gl.setSize(W, H, false); cam.aspect = W / H; high.value = H * sharp; lens(Math.round(W * sharp), Math.round(H * sharp)); wake() }
     function wake() { if (live && !busy) { busy = true; then = woke = performance.now(); requestAnimationFrame(tick) } }
     const progress = () => { const r = root.getBoundingClientRect(); return clamp(-r.top / (r.height - H)) }
@@ -425,11 +425,15 @@
       const goal = progress(); P = P < 0 || Math.abs(goal - P) > .25 ? goal : P + (goal - P) * (1 - Math.exp(-dt * 7))
       paintAt(P, dt)
       // Keep it smooth on weaker graphics cards
-      // Loading hiccups do not count, and the sharpness comes back once it runs well again
-      if (now - woke > 2500 && !document.hidden) {
-        slow = dt > .024 ? slow + 1 : Math.max(0, slow - 1); easy = dt < .0185 ? easy + 1 : 0
-        if (slow > 60) { slow = easy = 0; if (sharp > .75) { sharp *= .82; drops++; size2() } else lite = true }
-        else if (easy > 150 && sharp < FULL && drops < 6) { easy = 0; sharp = Math.min(FULL, sharp / .82); size2() }
+      // On a weak graphics card, draw fewer pixels. If that does not make it quicker the card was
+      // never the problem (a busy browser, a capped screen), so go back to full sharpness for good
+      if (now - woke > 2500 && !document.hidden && !settled) {
+        mean += (dt - mean) * .04; count++
+        if (count > 90) {
+          if (trial && mean > trial * .88) { sharp = FULL; settled = true; size2() }
+          else if (mean > .021) { if (sharp > .75) { trial = mean; sharp *= .82; size2() } else { lite = settled = true } }
+          count = 0
+        }
       }
       requestAnimationFrame(tick)
     }
