@@ -90,19 +90,20 @@ document.addEventListener('click',e=>{
 })
 addEventListener('hashchange',route)
 route()
+// In the order Max first raced them
 const helmets=[
- ['dutch','Dutch GP · 2026','Delft blue details wrap around the white shell for Max’s home race at Zandvoort.'],
- ['vegas26','Las Vegas · 2026','Deep blue under a coat of glitter, with the lion drawn in silver.'],
+ ['miami','Miami · 2023','Turquoise and pink surround the lion in a design made for Miami.'],
+ ['vegas','Las Vegas · 2023','A mirrored visor and yellow accents pick up the lights of the Las Vegas Strip.'],
+ ['gold','World champion · 2024','Gold trim and four stars celebrate four consecutive drivers’ titles.'],
+ ['white','Season · 2025','The red, white and blue of the Dutch flag frame the lion on the crown.'],
+ ['japan25','Japan · 2025','White with fine red lines, and Japanese flowers around the back.'],
  ['race26','Season · 2026','A white shell and a dark visor frame the racing stripes and the Dutch lion.'],
  ['miami26','Miami · 2026','Pink and purple from chin to crown for the weekend in Florida.'],
- ['gold','World champion · 2024','Gold trim and four stars celebrate four consecutive drivers’ titles.'],
  ['orange26','Orange Lion · 2026','A thank-you to the Orange Army, worn in Austria, Belgium and Hungary.'],
+ ['dutch','Dutch GP · 2026','Delft blue details wrap around the white shell for Max’s home race at Zandvoort.'],
  ['austin26','Austin · 2026','The lion puts on a cowboy hat for the race in Texas.'],
- ['japan25','Japan · 2025','White with fine red lines, and Japanese flowers around the back.'],
- ['white','Season · 2025','The red, white and blue of the Dutch flag frame the lion on the crown.'],
- ['vegas','Las Vegas · 2023','A mirrored visor and yellow accents pick up the lights of the Las Vegas Strip.'],
- ['miami','Miami · 2023','Turquoise and pink surround the lion in a design made for Miami.'],
- ['brazil26','Brazil · 2026','Green, yellow and blue from the Brazilian flag, with the lion roaring on top.']
+ ['brazil26','Brazil · 2026','Green, yellow and blue from the Brazilian flag, with the lion roaring on top.'],
+ ['vegas26','Las Vegas · 2026','Deep blue under a coat of glitter, with the lion drawn in silver.']
 ]
 $('.collection').innerHTML=helmets.map(([src,title],i)=>`<button class="sample" aria-label="View ${title}"><img loading="lazy" alt="" src="assets/wall-${src}.webp"><span>${title}</span></button>`).join('')
 let index=0
