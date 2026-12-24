@@ -1,7 +1,7 @@
-// Backgrounds behind the page. Each section shows a circuit where Max has won, with an
-// orange light lapping it. "logo" and "smoke" are drawn by the graphics card instead.
+// Backgrounds behind the page. "logo" (the default) sends sharp lines out from the MV logo.
+// Set data-bg on <html> to "tracks" for circuits Max has won at, or "smoke" for orange smoke.
 function startContours(reduced){
- const mode=document.documentElement.dataset.bg||'tracks'
+ const mode=document.documentElement.dataset.bg||'logo'
  const sheets=[...document.querySelectorAll('#cover,.bands,#story,.window,#explore,.partners,.lines,footer')].map((el,i)=>{
   const layer=document.createElement('canvas')
   layer.className='terrain'
