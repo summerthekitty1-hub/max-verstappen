@@ -1,0 +1,32 @@
+/* The last lap: Abu Dhabi 2021 in 3D */
+.sub .lastlap{height:1150svh;overflow:clip;background:#06080c;color:#fbfbf7}
+.lview{position:sticky;top:0;height:100svh;overflow:hidden}
+.lview canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}
+.lview.ready canvas{opacity:1}
+.lview:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#06080ccc,#0000 24%,#0000 56%,#06080cd9),radial-gradient(ellipse at center,#0000 55%,#06080c99)}
+.lview>div{z-index:2}
+.lbeat{position:absolute;left:var(--gap);bottom:5svh;right:var(--gap);pointer-events:none;visibility:hidden;transition:visibility 0s .45s}
+.lbeat.on{visibility:visible;transition-delay:0s}
+.lbeat h2,.lbeat h3{margin:0;font:800 min(13vw,25svh)/.8 Mona;font-stretch:76%;letter-spacing:-.05em;text-transform:uppercase;clip-path:inset(-6% -4% -4% -4%)}
+.lbeat em{font:400 .86em/.8 Display,serif;letter-spacing:-.055em;color:var(--hot)}
+.lbeat h2>span,.lbeat h3>span{display:block;transform:translateY(112%);transition:transform .4s cubic-bezier(.6,0,.8,.3)}
+.lbeat.on h2>span,.lbeat.on h3>span{transform:none;transition:transform .95s cubic-bezier(.16,1,.3,1)}
+.lbeat p{font:600 clamp(16px,1.5vw,28px)/1.25 Mona;letter-spacing:-.015em;margin:2.2svh 0 0;max-width:27em;opacity:0;translate:0 12px;transition:opacity .3s,translate .3s}
+.lbeat.on p{opacity:1;translate:0 0;transition:opacity .6s .25s,translate .8s cubic-bezier(.16,1,.3,1) .25s}
+.lbeat.mid{text-align:center;bottom:auto;top:50%;transform:translateY(-50%)}.lbeat.mid h2{font-size:min(17vw,34svh)}.lbeat.mid p{margin-inline:auto}
+.ltower{position:absolute;left:var(--gap);top:calc(var(--size) + var(--gap)*3);width:clamp(168px,14vw,250px);font:800 clamp(17px,1.35vw,25px)/1 Mona;font-stretch:80%;opacity:0;translate:-30px 0;transition:opacity .4s,translate .6s cubic-bezier(.16,1,.3,1)}
+.ltower.on{opacity:1;translate:0 0}
+.ltower small{display:flex;justify-content:space-between;padding:0 2px 9px;font:700 14px/1 Mona}
+.ltower ol{list-style:none;margin:0;padding:0;position:relative;height:5.2em}
+.ltower li{position:absolute;inset:0 0 auto;height:2.45em;display:flex;align-items:center;gap:.6em;padding:0 .7em;background:#14181fe6;border-radius:6px;transition:transform .6s cubic-bezier(.3,1.3,.5,1),background .3s}
+.ltower li:before{content:"";width:5px;height:1.2em;border-radius:3px;background:var(--c)}
+.ltower li i{font-style:normal;width:.7em}.ltower li span{margin-left:auto;font:700 .72em/1 Mona}
+.ltower li.p2{transform:translateY(2.65em)}.ltower li.lead.max{background:var(--hot);color:#0e1013}.ltower li.lead.max:before{background:#0e1013}
+.lmap{position:absolute;right:var(--gap);bottom:4svh;width:min(12vw,24svh);min-width:92px;opacity:0;transition:opacity .4s}.lmap.on{opacity:1}
+.lmap svg{width:100%;overflow:visible;fill:none;stroke-linejoin:round}
+.ltag{position:absolute;left:0;top:0;font:800 13px/1 Mona;padding:5px 7px;border-radius:5px;background:var(--c);color:var(--t);will-change:transform;white-space:nowrap;opacity:0;transition:opacity .3s}
+.ltag:after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:5px solid transparent;border-top-color:var(--c)}
+.lnote{position:absolute;left:var(--gap);bottom:1.4svh;font-size:12px;opacity:.65}
+.lflash{position:absolute;inset:0;background:var(--hot);opacity:0;pointer-events:none}
+@media(max-width:760px){.lbeat h2,.lbeat h3{font-size:19vw}.lbeat.mid h2{font-size:17.5vw}.lbeat{bottom:9svh}.lbeat p{font-size:16px;padding-right:96px}.lbeat.mid p{padding:0}.ltower{top:96px;width:150px;font-size:16px}.lmap{bottom:8svh}}
+.lastlap.flat{height:auto!important}.flat .lview{position:relative;height:auto;padding:12vw var(--gap)}.flat .lbeat{position:static;visibility:visible;transform:none;margin-bottom:9svh}.flat .lbeat *{transform:none!important;opacity:1;translate:none}.flat :is(canvas,.ltower,.lmap,.ltag,.lflash){display:none}
